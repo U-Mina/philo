@@ -27,3 +27,5 @@ pthread_mutex_lock
 	: lock a mutex and block until it becomes available
 pthread_mutex_unlock
 	:unlock
+
+avoid: deadlock, race
