@@ -1,4 +1,16 @@
-POSIX thread
+# avoid: deadlock, race
+# step: eat - sleep - think - eat - sleep - think
+# keys:
+		- number the forks: the smaller NO. will be pick first
+		
+# mutet V.S. semaphore
+		- m：单个key，其余user排队等待
+			** an object owned by a thread. has ownership 
+			** allows only ONE thread to access
+		- s：限制最大可以同时access资源的用户人数
+				每增加一个用户，s--，若用户完成操作，increment
+			** signaling mechanism, no ownership
+			** allows a number of thread to access
 
 int	pthread_create(pthread_t *thread, ): 
 		* create the id of thread
@@ -27,5 +39,3 @@ pthread_mutex_lock
 	: lock a mutex and block until it becomes available
 pthread_mutex_unlock
 	:unlock
-
-avoid: deadlock, race
