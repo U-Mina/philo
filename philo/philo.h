@@ -6,14 +6,13 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/29 14:09:45 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/01 16:55:44 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/02 14:55:26 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PHILO_H
 # define PHILO_H
 
-# include "libft/libft.h"
 # include <pthread.h>
 # include <stdbool.h>
 # include <stdlib.h>
@@ -38,15 +37,20 @@ typedef struct s_state
 
 typedef struct s_philo
 {
-	int		num_pho;
+	int		np;
 	int		left_pho;
 	int		right_pho;
 	int		num_fork;
+	pthread_t num_phi[];
 	// int		eat_times;
+}			t_philo;
+
+typedef struct s_time
+{
 	time_t	t_eat;
 	time_t	t_sleep;
 	time_t	t_think;
 	time_t	t_die;
-}			t_philo;
+}			t_time;
 
 #endif

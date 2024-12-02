@@ -2,7 +2,9 @@
 # step: eat - sleep - think - eat - sleep - think
 # keys:
 		- number the forks: the smaller NO. will be pick first
-		
+# unit converting:
+	- 1 second = 1,000 ms (milliseconds)
+	- 1 ms = 1,000 us (microseconds)
 # mutet V.S. semaphore
 		- m：单个key，其余user排队等待
 			** an object owned by a thread. has ownership 
