@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/29 14:09:45 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/02 14:55:26 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/03 11:57:35 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,37 +20,43 @@
 # include <time.h>
 # include <unistd.h>
 
+/**
+ * the argument ft take
+ */
+typedef struct s_data
+{
+	long int	n_of_phi;
+	long int	time_die;
+	long int	time_eat;
+	long int	time_think;
+	long int	n_of_meal;
+	long int	start_time;
+	//bool		end_dining;
+	t_fork		*fork;
+	t_philo		*philo;
+	
+}				t_data;
+
+/**
+ * take: num of philo; time_to_die; time_to_eat; time_to_sleep;
+ * [num of philo must eat]
+ */
 typedef struct s_fork
 {
-	int		left_f;
-	int		right_f;
-	bool	left_ok;
-	bool	right_ok;
-}			t_fork;
-
-typedef struct s_state
-{
-	bool	eat;
-	bool	sleep;
-	bool	think;
-}			t_state;
+	pthread_mutex_t fork;
+	//long int		id_fork;
+}				t_fork;
 
 typedef struct s_philo
 {
-	int		np;
-	int		left_pho;
-	int		right_pho;
-	int		num_fork;
-	pthread_t num_phi[];
-	// int		eat_times;
-}			t_philo;
-
-typedef struct s_time
-{
-	time_t	t_eat;
-	time_t	t_sleep;
-	time_t	t_think;
-	time_t	t_die;
-}			t_time;
+	long int	np;
+	pthread_t	id_philo;
+	long int	nmu_must_eat;
+	int 		full; // 2 == full, -2 == hungry;
+	long int	last_eat_time; // to keep track of last eat time, not die
+	t_fork		*left_fork;
+	t_fork		*right_fork;
+	t_data		*data;
+}				t_philo;
 
 #endif
