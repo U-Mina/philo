@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/29 14:54:39 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/03 12:13:13 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/03 21:08:54 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,12 +22,13 @@ int main(int ac, char **av)
 
 	if (correct num of para 5 || 6)
 		//do smth
-		- parse input (str to nbr?)
+		(1) ft_parse input (str to nbr?)
 			+ ft_atol(chat *s)
 			+ check int min/max
 			+ timestamp;
-		- implement
-		- display result
+		(2) data init
+		(3) execution
+		(4) clean
 	else if
 		ft_error_exit;
 }
@@ -43,5 +44,9 @@ static long ft_atol(char *s)
 {
 	ft_isspace()//a bool ft, skpi space
 	if (*s == '+' || '-') // '-' go to ft_error_exit
-	if (isdigit)
+	while (isdigit)
+		n = n * 10 + (*s++ - '0');
+	if (n > int_max)
+		ft_error
+	
 }

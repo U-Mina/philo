@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/29 14:09:45 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/03 11:57:35 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/04 16:41:10 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ typedef struct s_data
 	//bool		end_dining;
 	t_fork		*fork;
 	t_philo		*philo;
-	
+	pthread_mutex_t *mtx;
 }				t_data;
 
 /**
@@ -49,14 +49,16 @@ typedef struct s_fork
 
 typedef struct s_philo
 {
-	long int	np;
-	pthread_t	id_philo;
-	long int	nmu_must_eat;
+	long int	nbr_phi; // nbr == id, can i merge?
+	long int	id;
+	long int	meal_must_eat;
 	int 		full; // 2 == full, -2 == hungry;
 	long int	last_eat_time; // to keep track of last eat time, not die
 	t_fork		*left_fork;
 	t_fork		*right_fork;
-	t_data		*data;
+	t_data		*input;
+	bool		end_prog;
+	bool		sychro; //synchronization finished
 }				t_philo;
 
 #endif
