@@ -6,31 +6,54 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/03 21:13:26 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/04 18:14:50 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/05 12:32:32 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
 
 /**
- * a safe malloc create ft, to malloc, check null and free and set NULL
+ * malloc safe, to malloc, check null and free and set NULL
+ * size_t is the return type of 'sizeof'
  */
+void *malloc_safe(size_t size)
+{
+	void* res;
 
+	res = malloc(size);
+	if (!res)
+		ft_error("Malloc Failed!");
+	return (res);
+}
 
 /**
- * pthread safe
+ * thread safe
  */
-void ft_safe_th(pthread_t *thread, void *(*foo)(void *), void *data, t_opcode opcode);
+void thread_safe(pthread_t *thread, void *(*foo)(void *), void *data, t_opcode opcode);
 void ft_err_th();
 
 /**
- * mutext safe
- * enum
- * //use enum (struct s_opcode) operation code
+ * mutext safe: init safely with error check
+ * use enum (struct s_opcode) operation code
  */
-void ft_safe_mtx(pthread_mutex_t *mtx, int action)
+static void mtx_check(int retval, int ACTION)
 {
-	if (action == LOCK)
-		pthread_mutex_lock(mtx);
+	if (retval == 0)
+		return ;
+	else
+		ft_error("Mutex Failed.\n");
 }
-void ft_error_mtx()
+
+void mtx_action(pthread_mutex_t *mtx, int ACTION)
+{
+	if (ACTION == INIT)
+		mtx_check(pthread_mutex_init(mtx, NULL), ACTION);
+	else if (ACTION == LOCK)
+		mtx_check(pthread_mutex_lock(mtx), ACTION);
+	else if (ACTION == UNLOCK)
+		mtx_check(pthread_mutex_unlock(mtx), ACTION);
+	else if (ACTION == DESTROY)
+		mtx_check(pthread_mutex_destroy(mtx), ACTION);
+	else
+		ft_error("Invalid Mutex Command.\n");
+}

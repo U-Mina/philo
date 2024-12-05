@@ -6,11 +6,14 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/29 14:55:23 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/04 16:42:55 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/05 11:53:07 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
+
+// int pthread_create(pthread_t *thread, const pthread_attr_t *attr, void *(*start_routine)(void *), void *arg)
+// int pthread_mutex_init(pthread_mutex_t *mutex, const pthread_mutexattr_t *attr)
 
 //data init: init all the data from t_data
 //philo_init: init data needed for t_philo (id, num, last eat time, fork...)
@@ -20,21 +23,15 @@
 //odd&even pick fork differently
 //init mutex
 
-
-int pthread_create(pthread_t *thread, const pthread_attr_t *attr,
-					void *(*start_routine)(void *), void *arg)
-{
-	
-}
-
-int pthread_mutex_init(pthread_mutex_t *mutex, const pthread_mutexattr_t *attr)
-{
-	
-}
-
 // right_fork = phi_id - 1
 //left = [philo_pos + 1] % nbr_philo
 //odd&even pick fork differently
+
+void ft_data_init(t_data *data)
+{
+	data->philo = malloc_safe(data->phi_nbr);
+}
+
 static void assign_fork(t_philo * philo, t_fork *fork, int phi_pos)
 {
 	int phi_nbr;

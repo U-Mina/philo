@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/29 14:09:45 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/05 11:31:47 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/05 11:55:43 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,11 +29,10 @@ typedef struct s_data
 	long int		phi_nbr;
 	long int		time_die;
 	long int		time_eat;
-	long int		time_think;
 	long int		time_sleep;
 	long int		min_meal;
 	long int		start_time;
-	bool			end_dining;
+	bool			end;
 	bool			synch;
 	t_fork			*fork;
 	t_philo			*philo;
@@ -76,14 +75,16 @@ typedef struct s_status
 	sleep;
 }					t_status;
 
+//enum for clearer code
 typedef enum
 {
-	LOCK,
-	UNLOCK,
-	INIT,
 	CREATE,
 	JOIN,
-	DETACH
+	DETACH,
+	INIT,
+	LOCK,
+	UNLOCK,
+	DESTROY
 }					ACTION;
 
 typedef enum
@@ -92,6 +93,12 @@ typedef enum
 	US  // microseconds
 }					TIME;
 
-void				ft_error(void);
+//error handle and exit
+void				ft_error(char *s);
+
+//safe check
+void *malloc_safe(size_t size);
+
+//data parsing and init
 void				parse_input(t_data *data, char **av);
 #endif
