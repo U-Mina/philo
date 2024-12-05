@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/29 14:09:45 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/04 16:41:10 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/04 21:55:11 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,10 +31,12 @@ typedef struct s_data
 	long int	time_think;
 	long int	n_of_meal;
 	long int	start_time;
-	//bool		end_dining;
+	bool		end_dining;
+	bool		synch;
 	t_fork		*fork;
 	t_philo		*philo;
-	pthread_mutex_t *mtx;
+	pthread_t	monitor;
+	pthread_mutex_t *mtx; // prevent race condition
 }				t_data;
 
 /**
@@ -49,16 +51,40 @@ typedef struct s_fork
 
 typedef struct s_philo
 {
-	long int	nbr_phi; // nbr == id, can i merge?
-	long int	id;
+	long int	num_phi; // nbr == id, can i merge?
 	long int	meal_must_eat;
-	int 		full; // 2 == full, -2 == hungry;
 	long int	last_eat_time; // to keep track of last eat time, not die
+	pthread_t	thread_id;
+	pthread_mutex_t mtx_phi; //prevent monitor races
 	t_fork		*left_fork;
 	t_fork		*right_fork;
 	t_data		*input;
-	bool		end_prog;
+	bool 		full; // 2 == full, -2 == hungry;
+	bool		end_dining;
 	bool		sychro; //synchronization finished
 }				t_philo;
+
+typedef struct s_status
+{
+	eat;
+	think;
+	sleep;
+}				t_status;
+
+typedef enum
+{
+	LOCK,
+	UNLOCK,
+	INIT,
+	CREATE,
+	JOIN,
+	DETACH
+}	ACTION;
+
+typedef enum
+{
+	MS, //milliseconds
+	US //microseconds
+}	TIME;
 
 #endif
