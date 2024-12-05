@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/29 14:09:45 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/04 21:55:11 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/05 11:26:53 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,15 +21,17 @@
 # include <unistd.h>
 
 /**
- * the argument ft take
+ * phi_nbr == number of philo
+ * meal nbr == the optional input of min_meal
  */
 typedef struct s_data
 {
-	long int	n_of_phi;
+	long int	phi_nbr;
 	long int	time_die;
 	long int	time_eat;
 	long int	time_think;
-	long int	n_of_meal;
+	long int	time_sleep;
+	long int	min_meal;
 	long int	start_time;
 	bool		end_dining;
 	bool		synch;
@@ -49,9 +51,12 @@ typedef struct s_fork
 	//long int		id_fork;
 }				t_fork;
 
+/**
+ * id_phi is the number id, start from 1 to N
+ */
 typedef struct s_philo
 {
-	long int	num_phi; // nbr == id, can i merge?
+	long int	id_phi; 
 	long int	meal_must_eat;
 	long int	last_eat_time; // to keep track of last eat time, not die
 	pthread_t	thread_id;
@@ -87,4 +92,5 @@ typedef enum
 	US //microseconds
 }	TIME;
 
+void ft_error();
 #endif

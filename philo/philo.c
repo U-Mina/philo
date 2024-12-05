@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/29 14:54:39 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/03 21:08:54 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/05 10:16:39 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,22 +31,4 @@ int main(int ac, char **av)
 		(4) clean
 	else if
 		ft_error_exit;
-}
-
-static char *check_input(const char *s)
-{
-	check '-'
-	check 'legit': space, symbol etc
-	check int_max: if len > 10, 
-}
-
-static long ft_atol(char *s)
-{
-	ft_isspace()//a bool ft, skpi space
-	if (*s == '+' || '-') // '-' go to ft_error_exit
-	while (isdigit)
-		n = n * 10 + (*s++ - '0');
-	if (n > int_max)
-		ft_error
-	
 }
