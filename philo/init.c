@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/29 14:55:23 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/05 11:53:07 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/06 17:04:44 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,28 +23,51 @@
 //odd&even pick fork differently
 //init mutex
 
-// right_fork = phi_id - 1
+// right_fork = phi_id - 1 (==philo_pos)
 //left = [philo_pos + 1] % nbr_philo
 //odd&even pick fork differently
-
-void ft_data_init(t_data *data)
+//pos = id - 1, id ==nbr, pos == INDEX!!
+void ft_init(t_data *data)
 {
-	data->philo = malloc_safe(data->phi_nbr);
+	int i;
+	t_philo *philo;
+
+	i = 0;
+	data->philo = malloc_safe(sizeof(t_data) * (data->phi_nbr));
+	data->fork = malloc_safe(sizeof(t_fork) * (data->phi_nbr));
+	while (i++ < data->phi_nbr)
+	{
+		mtx_action(&data->fork[i].fork, INIT);
+		data->fork[i].id_fork = i; //debug usage
+		philo->id_phi = i + 1;
+		philo->meal_nbr = 0; //for 5th(optional) input
+		philo->data = data;
+		philo->full = false;
+		philo->data->synchro = false; //thread not synchroed
+		mtx_action(data->data_mtx, INIT);
+		mtx_action(data->behav_mtx, INIT);
+		ft_take_fork(philo, fork, i);
+	}
 }
 
-static void assign_fork(t_philo * philo, t_fork *fork, int phi_pos)
+/**
+* pos = id - 1, id ==nbr, phi_pos == INDEX
+* even philo takes from left (1st) fork
+*/
+void ft_take_fork(t_philo * philo, t_fork *fork, int phi_pos)
 {
 	int phi_nbr;
-	phi_nbr = philo->nbr_phi;
-	//pos = id - 1, id ==nbr, pos == INDEX!!
-	if ((philo->id) % 2 == 0) // even , left first, then right
+	
+	phi_nbr = philo->id_phi;
+	if ((philo->id_phi) % 2 == 0) // even , left first, then right
 	{
-		philo->left_fork = id - 1;
-		philo->right_fork = [philo_pos + 1] % nbr_philo
+		philo->first_fork = &fork[phi_pos];
+		philo->sed_fork = &fork[(phi_pos + 1) % phi_nbr];
 	}
-	else if ((philo->id) % 2 != 0) // odd
+	else if ((philo->id_phi) % 2 != 0) // odd
 	{
-		philo->right_fork = [philo_pos + 1] % nbr_philo	
-		philo->left_fork = id - 1;
+		philo->first_fork = &fork[(phi_pos + 1) % phi_nbr];
+		philo->sed_fork = &fork[phi_pos];
 	}
 }
+ 

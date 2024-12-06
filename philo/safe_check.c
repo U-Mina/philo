@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/03 21:13:26 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/05 12:32:32 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/06 15:43:37 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,11 +26,11 @@ void *malloc_safe(size_t size)
 	return (res);
 }
 
-/**
- * thread safe
- */
-void thread_safe(pthread_t *thread, void *(*foo)(void *), void *data, t_opcode opcode);
-void ft_err_th();
+// /**
+//  * thread safe
+//  */
+// void thread_safe(pthread_t *thread, void *(*foo)(void *), void *data, t_opcode opcode);
+// void ft_err_th();
 
 /**
  * mutext safe: init safely with error check
@@ -43,7 +43,7 @@ static void mtx_check(int retval, int ACTION)
 	else
 		ft_error("Mutex Failed.\n");
 }
-
+ 
 void mtx_action(pthread_mutex_t *mtx, int ACTION)
 {
 	if (ACTION == INIT)
@@ -57,3 +57,15 @@ void mtx_action(pthread_mutex_t *mtx, int ACTION)
 	else
 		ft_error("Invalid Mutex Command.\n");
 }
+
+// static void thread_check(int retval, int ACTION)
+// {
+// 	if (retval == 0)
+// 		return ;
+// 	else
+// 		ft_error("Mutex Failed.\n");
+// }
+// void thread_action(pthread_t *thread, int ACTION)
+// {
+	
+// }

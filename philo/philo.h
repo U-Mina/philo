@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/29 14:09:45 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/05 11:55:43 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/06 17:22:21 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,11 +33,12 @@ typedef struct s_data
 	long int		min_meal;
 	long int		start_time;
 	bool			end;
-	bool			synch;
+	bool synchro; // all thread syn-ed?
 	t_fork			*fork;
 	t_philo			*philo;
 	pthread_t		monitor;
-	pthread_mutex_t *mtx; // prevent race condition
+	pthread_mutex_t *data_mtx; // prevent race condition
+	pthread_mutex_t *behav_mtx;
 }					t_data;
 
 /**
@@ -47,35 +48,39 @@ typedef struct s_data
 typedef struct s_fork
 {
 	pthread_mutex_t	fork;
-	// long int		id_fork;
+	long int id_fork; // debug
 }					t_fork;
 
 /**
- * id_phi is the number id, start from 1 to N
+ * id_phi is the number id, start from (index+1)
+ * id_phi == nbr_phi
  */
 typedef struct s_philo
 {
 	long int		id_phi;
-	long int		meal_must_eat;
-	long int last_eat_time; // to keep track of last eat time, not die
+	// long int		min_meal; in data
+	long int last_meal_time; // to keep track of last eat time, not die
+	long int		meal_nbr;
 	pthread_t		thread_id;
 	pthread_mutex_t mtx_phi; // prevent monitor races
-	t_fork			*left_fork;
-	t_fork			*right_fork;
-	t_data			*input;
+	t_fork			*first_fork;
+	t_fork			*sed_fork;
+	t_data			*data;
 	bool full; // 2 == full, -2 == hungry;
 	bool			end_dining;
-	bool sychro; // synchronization finished
+	// bool synch; // synchronization finished
 }					t_philo;
 
-typedef struct s_status
+typedef enum
 {
-	eat;
-	think;
-	sleep;
-}					t_status;
+	EAT,
+	SLEEP,
+	THINK,
+	TAKE_F,
+	DIED
+}		BEHAV;
 
-//enum for clearer code
+// enum for clearer code
 typedef enum
 {
 	CREATE,
@@ -93,12 +98,35 @@ typedef enum
 	US  // microseconds
 }					TIME;
 
-//error handle and exit
+// error handle and exit
 void				ft_error(char *s);
 
-//safe check
-void *malloc_safe(size_t size);
+// safe mutex
+void				mtx_action(pthread_mutex_t *mtx, int ACTION);
 
-//data parsing and init
+// safe malloc
+void				*malloc_safe(size_t size);
+
+// data int and parsing
 void				parse_input(t_data *data, char **av);
+void				ft_init(t_data *data);
+void				ft_take_fork(t_philo *philo, t_fork *fork, int phi_pos);
+
+// thread synchro
+void				ft_check_syn(t_data *data);
+
+// timestamp
+long				timestamp(long TIME);
+void				ft_usleep(long usec, t_data *data);
+
+// philo utils
+void				ft_preparation(t_data *data);
+void				ft_one_philo(void);
+void				*ft_dining(void *data);
+void				ft_thread_monitor(void);
+bool				ft_finish(t_data *data);
+
+//philo behav
+void ft_print_behav(t_philo *philo, BEHAV);
+
 #endif
