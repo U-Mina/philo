@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/04 16:53:02 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/06 16:25:15 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/07 15:55:11 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,17 +14,22 @@
 
 void set_bool(pthread_mutex_t *mtx, bool *dst, bool flag)
 {
-	safe_mutex(mtx, LOCK);
+	mtx_action(mtx, LOCK);
 	*dst = flag;
-	safe_mutex(mtx, UNLOCK);
+	mtx_action(mtx, UNLOCK);
 }
 
-bool get_bool(pthread_mutex_t *mtx, bool *flag)
+bool get_bool(pthread_mutex_t *mtx, bool *val)
 {
 	bool retval;
 	
-	safe_mutex(mtx, LOCK);
-	retval = *flag;
-	safe_mutex(mtx, UNLOCK);
+	mtx_action(mtx, LOCK);
+	retval = *val;
+	mtx_action(mtx, UNLOCK);
 	return retval;
+}
+
+bool	ft_finish(t_data *data)
+{
+	return (get_bool(data->data_mtx, &data->end));
 }

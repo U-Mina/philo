@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/03 20:45:55 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/05 11:30:56 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/07 15:41:18 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@
  * check 'legit': space, symbol etc
  * check int_max: if len > 10,
  */
-static char	*ft_check_input(const char *s)
+static char	*ft_check_input(char *s)
 {
 	size_t	len;
 	char	*result;
@@ -50,7 +50,7 @@ static long	ft_atol(char *s)
 	nbr = ft_check_input(s);
 	res = 0;
 	while (*nbr >= '0' && *nbr <= '9')
-		res = res * 10 + (nbr++ - '0');
+		res = res * 10 + (*(nbr++) - '0');
 	if (res > 2147483647) //int max
 		ft_error("Input is too big.\n");
 	return (res);
@@ -66,9 +66,9 @@ static long	ft_atol(char *s)
 void	parse_input(t_data *data, char **av)
 {
 	data->phi_nbr = ft_atol(av[1]);
-	data->time_die = ft_atol(av[2]) * (pow(10, 3));
-	data->time_eat = ft_atol(av[3]) * (pow(10, 3));
-	data->time_sleep = ft_atol(av[4]) * (pow(10, 3));
+	data->time_die = ft_atol(av[2]) * 1000;
+	data->time_eat = ft_atol(av[3]) * 1000;
+	data->time_sleep = ft_atol(av[4]) * 1000;
 	if (av[5])
 		data->min_meal = ft_atol(av[5]);
 	// check 60ms bench (why?)

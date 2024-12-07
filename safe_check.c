@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/03 21:13:26 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/06 15:43:37 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/07 15:54:06 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ void *malloc_safe(size_t size)
  * mutext safe: init safely with error check
  * use enum (struct s_opcode) operation code
  */
-static void mtx_check(int retval, int ACTION)
+static void mtx_check(int retval)
 {
 	if (retval == 0)
 		return ;
@@ -47,13 +47,13 @@ static void mtx_check(int retval, int ACTION)
 void mtx_action(pthread_mutex_t *mtx, int ACTION)
 {
 	if (ACTION == INIT)
-		mtx_check(pthread_mutex_init(mtx, NULL), ACTION);
+		mtx_check(pthread_mutex_init(mtx, NULL));
 	else if (ACTION == LOCK)
-		mtx_check(pthread_mutex_lock(mtx), ACTION);
+		mtx_check(pthread_mutex_lock(mtx));
 	else if (ACTION == UNLOCK)
-		mtx_check(pthread_mutex_unlock(mtx), ACTION);
+		mtx_check(pthread_mutex_unlock(mtx));
 	else if (ACTION == DESTROY)
-		mtx_check(pthread_mutex_destroy(mtx), ACTION);
+		mtx_check(pthread_mutex_destroy(mtx));
 	else
 		ft_error("Invalid Mutex Command.\n");
 }

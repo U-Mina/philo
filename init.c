@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/29 14:55:23 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/06 17:04:44 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/07 15:35:10 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,20 +33,23 @@ void ft_init(t_data *data)
 	t_philo *philo;
 
 	i = 0;
+	philo = data->philo; // trace back? & needed?
 	data->philo = malloc_safe(sizeof(t_data) * (data->phi_nbr));
 	data->fork = malloc_safe(sizeof(t_fork) * (data->phi_nbr));
 	while (i++ < data->phi_nbr)
 	{
 		mtx_action(&data->fork[i].fork, INIT);
 		data->fork[i].id_fork = i; //debug usage
+		data->wk_nbr = 0;
+		data->synchro = false; //thread not synchroed
 		philo->id_phi = i + 1;
 		philo->meal_nbr = 0; //for 5th(optional) input
 		philo->data = data;
 		philo->full = false;
-		philo->data->synchro = false; //thread not synchroed
 		mtx_action(data->data_mtx, INIT);
 		mtx_action(data->behav_mtx, INIT);
-		ft_take_fork(philo, fork, i);
+		mtx_action(&philo->mtx_phi, INIT); // pass the adress?
+		ft_take_fork(philo, data->fork, i);
 	}
 }
 

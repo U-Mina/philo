@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/29 14:54:39 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/05 10:16:39 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/07 16:10:17 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,17 +18,24 @@
  */
 int main(int ac, char **av)
 {
-	t_data data;
+	t_data data; // or *data?
 
-	if (correct num of para 5 || 6)
-		//do smth
-		(1) ft_parse input (str to nbr?)
-			+ ft_atol(chat *s)
-			+ check int min/max
-			+ timestamp;
-		(2) data init
-		(3) execution
-		(4) clean
-	else if
-		ft_error_exit;
+	if (ac == 5 || ac == 6)
+	{
+		parse_input(&data, av);
+		ft_init(&data);
+		ft_preparation(&data);
+		// ft_clean(&data);
+	}
+	else
+		ft_error("Invali input of Parameter.\n");
 }
+
+		// //do smth
+		// (1) ft_parse input (str to nbr?)
+		// 	+ ft_atol(chat *s)
+		// 	+ check int min/max
+		// 	+ timestamp;
+		// (2) data init
+		// (3) execution
+		// (4) clean
