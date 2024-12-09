@@ -2,8 +2,8 @@ NAME = philo
 CC = cc 
 CFLAG = -Wall -Werror -Wextra
 
-SRCS =	behaviour.c dining.c exit_handle.c init.c parse.c philo.c \
-		safe_check.c setter_getter.c timestamp.c 
+SRCS =	behaviour.c create_utils.c init.c input_exit.c \
+		monitor.c philo.c setter_getter.c time.c 
 
 OBJS =	$(SRCS:.c=.o)
 

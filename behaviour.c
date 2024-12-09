@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/06 16:16:55 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/09 20:40:58 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/09 21:35:11 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,16 +64,16 @@ void ft_print_behav(t_philo *philo, t_behav behav)
  */
 void	ft_eat(t_philo *philo)
 {
-	mtx_action(&philo->r_fork, LOCK);
+	mtx_action(philo->r_fork, LOCK);
 	ft_print_behav(philo, TAKE_F);
-	mtx_action(&philo->l_fork, LOCK);
+	mtx_action(philo->l_fork, LOCK);
 	ft_print_behav(philo, TAKE_F);
 	philo->eating = true;
 	ft_print_behav(philo, EAT);
-	mtx_action(&philo->meal_mtx, LOCK);
+	mtx_action(philo->meal_mtx, LOCK);
 	philo->last_meal_time = ft_gettime(MS);
 	philo->meal_nbr++;
-	mtx_action(&philo->meal_mtx, UNLOCK);
+	mtx_action(philo->meal_mtx, UNLOCK);
 	ft_usleep(philo->time_eat, philo);
 	philo->eating = false;
 	
@@ -81,8 +81,8 @@ void	ft_eat(t_philo *philo)
 	{
 		set_bool(philo->meal_mtx, &philo->full, true);
 	}
-	mtx_action(&philo->r_fork, UNLOCK);
-	mtx_action(&philo->l_fork, UNLOCK);
+	mtx_action(philo->r_fork, UNLOCK);
+	mtx_action(philo->l_fork, UNLOCK);
 	// finish eating, release fork
 }
 
@@ -97,13 +97,13 @@ void	ft_eat(t_philo *philo)
 	
 //mtx_action(&philo->first_fork->fork, LOCK);
  */
-void *ft_one_eat(t_philo *philo)
+void ft_one_eat(t_philo *philo)
 {
 	mtx_action(philo->r_fork, LOCK);
 	ft_print_behav(philo, TAKE_F);
 	ft_usleep(philo->time_die, philo);
 	mtx_action(philo->r_fork, UNLOCK);
-	return (NULL);
+	// return (NULL);
 }
 
 void	ft_think(t_philo *philo)

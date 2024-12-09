@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/03 21:13:26 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/09 21:13:53 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/09 21:37:38 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,14 +14,14 @@
 
 bool	ft_finish(t_philo *philo)
 {
-	return (get_bool(philo->dead_mtx, &philo->dead));
+	return (get_bool(philo->dead_mtx, philo->dead));
 }
 
 /**
  * priority for taking fork, avoid everyone pick fork simutaneousely 
  * set philo behaviour
  */
-void ft_behav(void *val)
+void *ft_behav(void *val)
 {
 	t_philo *philo;
 	
@@ -41,7 +41,7 @@ void ft_behav(void *val)
 }
 
 
-void	thread_create(t_data *data)
+int	thread_create(t_data *data)
 {
 	int i;
 	pthread_t	monitor;
@@ -52,7 +52,7 @@ void	thread_create(t_data *data)
 		// ft_clean(data, forks);
 	}
 	i = 0;
-	while (i++ < i++ < data->philo[0].phi_nbr) // or: data->philo->phi_nbr?
+	while (i++ < data->philo[0].phi_nbr) // or: data->philo->phi_nbr?
 	{
 		if (pthread_create(&data->philo[i].thread_id, NULL, &ft_behav,
 			&data->philo[i]) != 0)

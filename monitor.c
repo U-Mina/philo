@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/08 16:18:19 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/09 20:08:19 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/09 21:41:10 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,6 @@
 void	*ft_monitor(void *val)
 {
 	int i;
-	long check;
 	t_philo *philo;
 
 	i = 0;
@@ -41,12 +40,12 @@ bool ft_dead(t_philo *philo)
 {
 	size_t tm_die;
 	
-	if (get_bool(&philo->meal_mtx, &philo->full))
+	if (get_bool(philo->meal_mtx, &philo->full))
 		return (false); // the philo ate min_meal nbr already
-	mtx_action(&philo->meal_mtx, LOCK);
+	mtx_action(philo->meal_mtx, LOCK);
 	tm_die = ft_gettime(MS) - philo->last_meal_time;
 	if (tm_die >= philo->time_die)
-		return (mtx_action(&philo->meal_mtx, UNLOCK), true); // or return 1 as dead
+		return (mtx_action(philo->meal_mtx, UNLOCK), true); // or return 1 as dead
 	return (false);
 }
 
@@ -59,7 +58,7 @@ bool check_all_died(t_philo *philo)
 	{
 		if (ft_dead(&philo[i]))
 		{
-			set_bool(&philo->dead_mtx, &philo->dead, true); //set dead flg as true/1
+			set_bool(philo->dead_mtx, philo->dead, true); //set dead flg as true/1
 			printf("Philosoper %d is died.\n", i);
 			return (true);
 		}
@@ -85,7 +84,7 @@ bool reach_min_meal(t_philo *philo)
 	}
 	if (finish_nbr == philo->phi_nbr)
 	{
-		set_bool(&philo->dead_mtx, &philo->dead, true);
+		set_bool(philo->dead_mtx, philo->dead, true);
 		// mtx_action(philo->dead_mtx, LOCK);
 		// *philo->dead = true; //set as true
 		// mtx_action(philo->dead_mtx, UNLOCK);

@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/29 14:09:45 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/09 21:14:04 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/09 21:37:15 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -107,8 +107,11 @@ typedef enum s_time
 	US  // microseconds
 }						t_time;
 
-// safe mutex
+// safe create
 void					mtx_action(pthread_mutex_t *mtx, int ACTION);
+bool					ft_finish(t_philo *philo);
+void					*ft_behav(void *val);
+int					thread_create(t_data *data);
 
 // safe malloc
 // void					*malloc_safe(size_t size);
@@ -121,41 +124,36 @@ bool					get_bool(pthread_mutex_t *mtx, bool *flag);
 char					*ft_check_input(char *s);
 int						ft_atoi(char *s);
 void					ft_error(char *s);
-void	ft_clean(t_data *data, pthread_mutex_t *forks); // todo
+void	ft_clean(t_data *data, pthread_mutex_t *forks);
 
 // data int and main
 void					parsing(t_philo *philo, char **av);
-int						ft_atoi(char *s);
 void					philo_init(t_philo *philo, t_data *data,
 							pthread_mutex_t *forks);
 void					data_init(t_data *data, t_philo *philo);
 void					ft_forks(t_philo *philo, pthread_mutex_t *forks);
-void					thread_creat(t_data *data, pthread_mutex_t *forks);
 
-// thread utils
+// monitor
 void					*ft_monitor(void *val);
 bool					ft_dead(t_philo *philo);
 bool					check_all_died(t_philo *philo);
 bool					reach_min_meal(t_philo *philo);
-void					thread_create(t_data *data);
-void					ft_behav(void *val);
 // void				ft_check_syn(t_data *data);
 
-// timestamp
-size_t					ft_gettime(int TIME);
-void					ft_usleep(long tm, t_philo *philo);
+// time
+size_t					ft_gettime(t_time tm);
+void					ft_usleep(size_t tm, t_philo *philo);
 
 // philo utils
-void					ft_preparation(t_data *data);
-void					*ft_one_philo(t_philo *philo);
-void					*ft_dining(void *val);
-bool					ft_finish(t_philo *philo);
-bool					ft_dead(t_philo *philo);
+// void					ft_preparation(t_data *data);
+// void					*ft_one_philo(t_philo *philo);
+// void					*ft_dining(void *val);
+// bool					ft_dead(t_philo *philo);
 
 // philo behav
-void					ft_print_behav(t_philo *philo, int BEHAV);
+void ft_print_behav(t_philo *philo, t_behav behav);
 void					ft_eat(t_philo *philo);
-void					*ft_one_eat(t_philo *philo);
+void					ft_one_eat(t_philo *philo);
 void					ft_think(t_philo *philo);
 void					ft_sleep(t_philo *philo);
 

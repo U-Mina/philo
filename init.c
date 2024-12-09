@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/29 14:55:23 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/09 21:08:58 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/09 21:38:41 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,9 +24,9 @@ void	philo_init(t_philo *philo, t_data *data, pthread_mutex_t *forks)
 		philo->meal_nbr = 0; // for 5th(optional) input
 		philo->start_time = ft_gettime(MS);
 		philo->last_meal_time = ft_gettime(MS);
-		philo[i].print_mtx = &data->print_mtx;
-		philo[i].meal_mtx = &data->meal_mtx;
-		philo[i].dead_mtx = &data->dead_mtx;
+		philo[i].print_mtx = data->print_mtx;
+		philo[i].meal_mtx = data->meal_mtx;
+		philo[i].dead_mtx = data->dead_mtx;
 		philo[i].dead = &data->dead;
 		philo[i].l_fork = &forks[i]; // for 5th(optional) input
 		if (i == 0)
@@ -37,9 +37,9 @@ void	philo_init(t_philo *philo, t_data *data, pthread_mutex_t *forks)
 }
 
 // int pthread_create(pthread_t *thread, const pthread_attr_t *attr,
-	void *(*start_routine)(void *), void *arg)
-// int pthread_mutex_init(pthread_mutex_t *mutex,
-	const pthread_mutexattr_t *attr)
+// 	void *(*start_routine)(void *), void *arg)
+// // int pthread_mutex_init(pthread_mutex_t *mutex,
+// 	const pthread_mutexattr_t *attr)
 
 // data init: init all the data from t_data
 // philo_init: init data needed for t_philo (id, num, last eat time, fork...)
@@ -59,7 +59,7 @@ void	data_init(t_data *data, t_philo *philo)
 	data->philo = philo;
 	mtx_action(data->dead_mtx, INIT);
 	mtx_action(data->meal_mtx, INIT);
-	mtx_action(&philo->dead_mtx, INIT);
+	mtx_action(philo->dead_mtx, INIT);
 }
 
 /**

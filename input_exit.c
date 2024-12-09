@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/03 20:45:55 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/09 21:21:55 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/09 21:39:06 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,9 +68,9 @@ void ft_clean(t_data *data, pthread_mutex_t *forks)
 	int i;
 
 	i = 0;
-	mtx_action(&data->dead_mtx, DESTROY);
-	mtx_action(&data->dead_mtx, DESTROY);
-	mtx_action(&data->print_mtx, DESTROY);
+	mtx_action(data->dead_mtx, DESTROY);
+	mtx_action(data->dead_mtx, DESTROY);
+	mtx_action(data->print_mtx, DESTROY);
 	while (i++ < data->philo[0].phi_nbr)
 		mtx_action(&forks[i], DESTROY);
 	free(data->philo);
