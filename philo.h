@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/29 14:09:45 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/07 15:42:09 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/09 11:53:34 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,11 +28,11 @@ typedef struct s_data	t_data;
  * take: num of philo; time_to_die; time_to_eat; time_to_sleep;
  * [num of philo must eat]
  */
-typedef struct s_fork
-{
-	pthread_mutex_t	fork;
-	long int id_fork; // debug
-}					t_fork;
+// typedef struct s_fork
+// {
+// 	pthread_mutex_t	fork;
+// 	long int id_fork; // debug
+// }					t_fork;
 
 /**
  * id_phi is the number id, start from (index+1)
@@ -40,52 +40,56 @@ typedef struct s_fork
  */
 typedef struct s_philo
 {
-	long int		id_phi;
-	// long int		min_meal; in data
-	long int last_meal_time; // to keep track of last eat time, not die
-	long int		meal_nbr;
-	pthread_t		thread_id;
-	pthread_mutex_t mtx_phi; // prevent monitor races
-	t_fork			*first_fork;
-	t_fork			*sed_fork;
-	t_data			*data;
+	int		id_phi;
+	int		meal_nbr;
+	int		phi_nbr;
+	int		min_meal;
+	bool		*dead; // or int?
+	bool		eating;
 	bool			full;
-	bool			end_dining;
+	size_t			last_meal_time; // to keep track of last eat time, not die
+	size_t		time_die;
+	size_t		time_eat;
+	size_t		time_sleep;
+	size_t		start_time;
+	pthread_t		thread_id;
+	pthread_mutex_t *r_fork;
+	pthread_mutex_t *l_fork;
+	pthread_mutex_t *meal_mtx;
+	pthread_mutex_t *print_mtx;
+	pthread_mutex_t *dead_mtx;
+//bool			end_dining;
 }					t_philo;
 
-/**
- * phi_nbr == number of philo
- * meal nbr == the optional input of min_meal
- */
+// /**
+//  * phi_nbr == number of philo
+//  * meal nbr == the optional input of min_meal
+//  */
 typedef struct s_data
 {
-	long int		phi_nbr;
-	long int		wk_nbr;
-	//actual nbr of thread being init
-	long int		time_die;
-	long int		time_eat;
-	long int		time_sleep;
-	long int		min_meal;
-	long int		start_time;
-	bool			end;
-	bool 			synchro; // all thread syn-ed?
-	t_fork			*fork;
+	bool		dead;
+	// actual nbr of thread being init
+	// long int		min_meal;
+	// bool			end;
+	// bool 			synchro; // all thread syn-ed?
+	// t_fork			*fork;
 	t_philo			*philo;
 	pthread_t		monitor;
-	pthread_mutex_t *data_mtx; // prevent race condition
-	pthread_mutex_t	*behav_mtx;
+	pthread_mutex_t *meal_mtx;
+	pthread_mutex_t *print_mtx;
+	pthread_mutex_t *dead_mtx;
 }					t_data;
 
-typedef enum
-{
-	EAT,
-	SLEEP,
-	THINK,
-	TAKE_F,
-	DIED
-}					BEHAV;
+// typedef enum s_behav
+// {
+// 	EAT,
+// 	SLEEP,
+// 	THINK,
+// 	TAKE_F,
+// 	DIED
+// }			t_behav;
 
-// enum for clearer code
+// // enum for clearer code
 typedef enum
 {
 	CREATE,
@@ -97,13 +101,15 @@ typedef enum
 	DESTROY
 }					ACTION;
 
-typedef enum
+typedef enum s_time
 {
 	MS, // milliseconds
 	US  // microseconds
-}					TIME;
+}			t_time;
 
-// error handle and exit
+// input and exit
+char	*ft_check_input(char *s);
+int ft_atoi(char *s);
 void				ft_error(char *s);
 void				ft_clean(t_data *data);
 
@@ -117,17 +123,19 @@ void				*malloc_safe(size_t size);
 void set_bool(pthread_mutex_t *mtx, bool *dst, bool flag);
 bool get_bool(pthread_mutex_t *mtx, bool *flag);
 
-// data int and parsing
+// data int and main
+int ft_atoi(char *s);
 void				parse_input(t_data *data, char **av);
-void				ft_init(t_data *data);
-void				ft_take_fork(t_philo *philo, t_fork *fork, int phi_pos);
+void philo_init(t_philo *philo, t_data *data, pthread_mutex_t *forks);
+void				data_init(t_data *data, t_philo *philo);
+void				ft_forks(t_philo *philo, pthread_mutex_t *forks);
 
 // thread synchro and monitor
 void				ft_check_syn(t_data *data);
 void	*ft_monitor(void *val);
 
 // timestamp
-long				ft_gettime(int TIME);
+size_t				ft_gettime(int TIME);
 void	ft_usleep(long tm, t_data *data); // necessary?
 
 // philo utils

@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   parse.c                                            :+:      :+:    :+:   */
+/*   input_exit.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/03 20:45:55 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/07 15:41:18 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/09 11:15:14 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@
  * check 'legit': space, symbol etc
  * check int_max: if len > 10,
  */
-static char	*ft_check_input(char *s)
+char	*ft_check_input(char *s)
 {
 	size_t	len;
 	char	*result;
@@ -30,7 +30,7 @@ static char	*ft_check_input(char *s)
 		if (*s == '+')
 			s++;
 		else if (*s == '-')
-			ft_error("Negative Input is Invalid.\n"); // todo: ft_error
+			ft_error("Negative Input is Invalid.\n");
 	}
 	result = s;
 	while (*s)
@@ -42,7 +42,7 @@ static char	*ft_check_input(char *s)
 	return (result);
 }
 
-static long	ft_atol(char *s)
+int	ft_atoi(char *s)
 {
 	char	*nbr;
 	long	res;
@@ -51,25 +51,31 @@ static long	ft_atol(char *s)
 	res = 0;
 	while (*nbr >= '0' && *nbr <= '9')
 		res = res * 10 + (*(nbr++) - '0');
-	if (res > 2147483647) //int max
+	if (res > 2147483647)
 		ft_error("Input is too big.\n");
 	return (res);
 }
 
-/**
- * @para: num of philo; time_to_die; time_to_eat; time_to_sleep;
- * [num of philo must eat]
- * usleep: use millisecd
- * 1 second = 1,000 ms (milliseconds)
- * 1 ms = 1,000 us (microseconds)
- */
-void	parse_input(t_data *data, char **av)
+void ft_error(char *s)
 {
-	data->phi_nbr = ft_atol(av[1]);
-	data->time_die = ft_atol(av[2]) * 1000;
-	data->time_eat = ft_atol(av[3]) * 1000;
-	data->time_sleep = ft_atol(av[4]) * 1000;
-	if (av[5])
-		data->min_meal = ft_atol(av[5]);
-	// check 60ms bench (why?)
+	printf("%s", s);
+	exit(EXIT_FAILURE);
+}
+
+//todo
+void ft_clean(t_philo *philo, t_data *data)
+{
+	int i;
+
+	i = -1;
+	while (++i < philo->phi_nbr)
+	{
+		mtx_action(&fork[i]);
+		mtx_action(data->data_mtx, DESTROY);
+		mtx_action(data->behav_mtx, DESTROY);
+		mtx_action(&data->philo->mtx_phi, DESTROY);
+	}
+	free(data->philo);
+	free(data->fork);
+	free(data);
 }

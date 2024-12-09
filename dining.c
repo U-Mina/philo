@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/03 22:35:42 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/07 15:31:33 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/08 17:51:04 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -131,13 +131,29 @@ void	ft_eat(t_philo *philo)
 		mtx_action(&philo->mtx_phi, UNLOCK);
 	}
 	mtx_action(&philo->first_fork->fork, UNLOCK);
-	mtx_action(&philo->first_fork->fork, UNLOCK);
+	mtx_action(&philo->sed_fork->fork, UNLOCK);
 	// finish eating, release fork
 }
 
-void	ft_think(t_philo *philo)
+/**
+ * same with ft_dining, synchr - update last meal - update working thread nbr
+ * lock First fork
+ */
+void *ft_one_philo(t_philo *philo)
 {
-	ft_print_behav(philo, THINK);
+	mtx_action(&philo->mtx_phi, CREATE);
+	
+	ft_check_syn(philo->data);
+	set_val(&philo->mtx_phi, &philo->last_meal_time, ft_gettime(MS));
+	mtx_action(philo->data->data_mtx, LOCK);
+	philo->data->wk_nbr++;
+	mtx_action(philo->data->data_mtx, UNLOCK);
+	
+//mtx_action(&philo->first_fork->fork, LOCK);
+	ft_print_behav(philo, TAKE_F);
+	while (!ft_finish(philo->data))
+		usleep(200);
+	return (NULL);
 }
 
 /**

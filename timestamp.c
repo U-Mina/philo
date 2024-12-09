@@ -6,20 +6,20 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/04 18:24:08 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/07 15:57:07 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/09 11:31:59 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
 
-long ft_gettime(int TIME)
+size_t ft_gettime(t_time tm)
 {
 	struct timeval t_val;
 	if (gettimeofday(&t_val, NULL) != 0)
 		ft_error("gettimeofday fail");
-	if (TIME == MS)
+	if (tm == MS)
 		return ((t_val.tv_sec * 1000) + (t_val.tv_usec / 1000));
-	else if (TIME == US)
+	else if (tm == US)
 		return ((t_val.tv_sec * 1000000) + t_val.tv_usec);
 	else
 		ft_error("invalid time input");
