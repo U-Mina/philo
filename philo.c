@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/29 14:54:39 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/09 11:56:52 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/09 20:09:59 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@
  * 1 second = 1,000 ms (milliseconds)
  * 1 ms = 1,000 us (microseconds)
  */
-void	parse_input(t_philo *philo, char **av)
+void	parsing(t_philo *philo, char **av)
 {
 	philo->phi_nbr = ft_atoi(av[1]);
 	philo->time_die = ft_atoi(av[2]) * 1000;

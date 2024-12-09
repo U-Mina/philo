@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/04 18:24:08 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/09 11:31:59 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/09 20:25:13 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ size_t ft_gettime(t_time tm)
 }
 
 // accurate usleep
-void ft_usleep(long tm, t_data *data)
+void ft_usleep(long tm, t_philo *philo)
 {
 	long start;
 	// long tm_pass;
@@ -36,7 +36,7 @@ void ft_usleep(long tm, t_data *data)
 	start = ft_gettime(US);
 	while (ft_gettime(US) - start < tm)
 	{
-		if (ft_finish(data))
+		if (ft_finish(philo))
 			break ;
 		// tm_pass = timestamp(US) - start;
 		// tm_left = tm - tm_pass;

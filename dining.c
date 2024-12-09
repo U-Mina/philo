@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/03 22:35:42 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/08 17:51:04 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/09 20:13:05 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -106,55 +106,6 @@ void	ft_check_syn(t_data *data)
 		;
 }
 
-/**
- * (1) take fork (mtx 2 forks)
- * (2) print, eat, update 'last_meal_time', update 'meal_nbr',
-	update bool 'full'
- * (3) release fork
- */
-void	ft_eat(t_philo *philo)
-{
-	mtx_action(&philo->first_fork->fork, LOCK);
-	ft_print_behav(philo, TAKE_F);
-	mtx_action(&philo->sed_fork->fork, LOCK);
-	ft_print_behav(philo, TAKE_F);
-	mtx_action(&philo->mtx_phi, LOCK);
-	philo->last_meal_time = ft_gettime(MS);
-	philo->meal_nbr++;
-	mtx_action(&philo->mtx_phi, UNLOCK);
-	ft_print_behav(philo, EAT);
-	ft_usleep(philo->data->time_eat, philo->data);
-	if (philo->meal_nbr == philo->data->min_meal) // && min_meal >0 check ??
-	{
-		mtx_action(&philo->mtx_phi, LOCK);
-		philo->full = true;
-		mtx_action(&philo->mtx_phi, UNLOCK);
-	}
-	mtx_action(&philo->first_fork->fork, UNLOCK);
-	mtx_action(&philo->sed_fork->fork, UNLOCK);
-	// finish eating, release fork
-}
-
-/**
- * same with ft_dining, synchr - update last meal - update working thread nbr
- * lock First fork
- */
-void *ft_one_philo(t_philo *philo)
-{
-	mtx_action(&philo->mtx_phi, CREATE);
-	
-	ft_check_syn(philo->data);
-	set_val(&philo->mtx_phi, &philo->last_meal_time, ft_gettime(MS));
-	mtx_action(philo->data->data_mtx, LOCK);
-	philo->data->wk_nbr++;
-	mtx_action(philo->data->data_mtx, UNLOCK);
-	
-//mtx_action(&philo->first_fork->fork, LOCK);
-	ft_print_behav(philo, TAKE_F);
-	while (!ft_finish(philo->data))
-		usleep(200);
-	return (NULL);
-}
 
 /**
 1st para: ptr to P1 var

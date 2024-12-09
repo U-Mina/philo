@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/08 16:18:19 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/09 12:42:59 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/09 20:08:19 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@
 // check = data->wk_nbr;
 // mtx_action(data->data_mtx, UNLOCK);
 // while (!(check == data->phi_nbr)) // mtx needed? //done
+// set_bool(&philo->dead_mtx, &philo->dead, true);
 // 	;
  */
 void	*ft_monitor(void *val)
@@ -28,21 +29,12 @@ void	*ft_monitor(void *val)
 
 	i = 0;
 	philo = (t_philo *)val;
-	// while (!ft_finish(philo))
-	if ()
+	while (1)
 	{
-		
+		if (check_all_died(philo) || reach_min_meal(philo))//debug
+			break ;
 	}
-	while (i++ < philo->phi_nbr)
-	{
-		if (ft_dead(&philo[i]) || reach_min_meal(philo))//debug
-		{
-			// ft_print_behav(&philo[i], DIED);
-			// ft_print_behav(philo->philo + i, DIED); 
-			set_bool(&philo->dead_mtx, &philo->dead, true);
-		}
-	}
-	return (NULL);
+	return (philo);
 }
 
 bool ft_dead(t_philo *philo)
@@ -54,8 +46,25 @@ bool ft_dead(t_philo *philo)
 	mtx_action(&philo->meal_mtx, LOCK);
 	tm_die = ft_gettime(MS) - philo->last_meal_time;
 	if (tm_die >= philo->time_die)
-		return (mtx_action(&philo->meal_mtx, UNLOCK), true);
-		return (false);
+		return (mtx_action(&philo->meal_mtx, UNLOCK), true); // or return 1 as dead
+	return (false);
+}
+
+bool check_all_died(t_philo *philo)
+{
+	int i;
+
+	i = 0;
+	while (i++ < philo->phi_nbr)
+	{
+		if (ft_dead(&philo[i]))
+		{
+			set_bool(&philo->dead_mtx, &philo->dead, true); //set dead flg as true/1
+			printf("Philosoper %d is died.\n", i);
+			return (true);
+		}
+	}
+	return (false);
 }
 
 bool reach_min_meal(t_philo *philo)
