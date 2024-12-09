@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/29 14:09:45 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/09 11:53:34 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/09 12:42:39 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,7 +58,7 @@ typedef struct s_philo
 	pthread_mutex_t *meal_mtx;
 	pthread_mutex_t *print_mtx;
 	pthread_mutex_t *dead_mtx;
-//bool			end_dining;
+//bool			end;
 }					t_philo;
 
 // /**
@@ -80,14 +80,14 @@ typedef struct s_data
 	pthread_mutex_t *dead_mtx;
 }					t_data;
 
-// typedef enum s_behav
-// {
-// 	EAT,
-// 	SLEEP,
-// 	THINK,
-// 	TAKE_F,
-// 	DIED
-// }			t_behav;
+typedef enum s_behav
+{
+	EAT,
+	SLEEP,
+	THINK,
+	TAKE_F,
+	DIED
+}			t_behav;
 
 // // enum for clearer code
 typedef enum
@@ -143,7 +143,7 @@ void				ft_preparation(t_data *data);
 void				*ft_one_philo(t_philo *philo);
 void				*ft_dining(void *val);
 bool				ft_finish(t_data *data);
-bool				ft_starve(t_philo *philo);
+bool				ft_dead(t_philo *philo);
 
 // philo behav
 void				ft_print_behav(t_philo *philo, int BEHAV);
