@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/29 14:09:45 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/09 21:37:15 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/09 22:10:53 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,19 +40,19 @@ typedef struct s_data	t_data;
  */
 typedef struct s_philo
 {
+	pthread_t			thread_id;
 	int					id_phi;
+	bool				eating;
 	int					meal_nbr;
 	int					phi_nbr;
 	int					min_meal;
-	bool *dead; // or int?
-	bool				eating;
-	bool				full;
+	bool					 *dead;
+	// bool				full;
 	size_t last_meal_time; // to keep track of last eat time, not die
 	size_t				time_die;
 	size_t				time_eat;
 	size_t				time_sleep;
 	size_t				start_time;
-	pthread_t			thread_id;
 	pthread_mutex_t		*r_fork;
 	pthread_mutex_t		*l_fork;
 	pthread_mutex_t		*meal_mtx;
@@ -67,17 +67,16 @@ typedef struct s_philo
 //  */
 typedef struct s_data
 {
-	bool				dead;
+	bool				dead_flg;
 	// actual nbr of thread being init
 	// long int		min_meal;
 	// bool			end;
 	// bool 			synchro; // all thread syn-ed?
 	// t_fork			*fork;
 	t_philo				*philo;
-	pthread_t			monitor;
-	pthread_mutex_t		*meal_mtx;
-	pthread_mutex_t		*print_mtx;
-	pthread_mutex_t		*dead_mtx;
+	pthread_mutex_t		meal_mtx;
+	pthread_mutex_t		print_mtx;
+	pthread_mutex_t		dead_mtx;
 }						t_data;
 
 typedef enum s_behav
@@ -111,7 +110,7 @@ typedef enum s_time
 void					mtx_action(pthread_mutex_t *mtx, int ACTION);
 bool					ft_finish(t_philo *philo);
 void					*ft_behav(void *val);
-int					thread_create(t_data *data);
+int						thread_create(t_data *data);
 
 // safe malloc
 // void					*malloc_safe(size_t size);
@@ -121,15 +120,15 @@ void					set_bool(pthread_mutex_t *mtx, bool *dst, bool flag);
 bool					get_bool(pthread_mutex_t *mtx, bool *flag);
 
 // input and exit
-char					*ft_check_input(char *s);
+bool					ft_check_input(char *s);
 int						ft_atoi(char *s);
 void					ft_error(char *s);
-void	ft_clean(t_data *data, pthread_mutex_t *forks);
+void					ft_clean(t_data *data, pthread_mutex_t *forks);
 
 // data int and main
 void					parsing(t_philo *philo, char **av);
-void					philo_init(t_philo *philo, t_data *data,
-							pthread_mutex_t *forks);
+void 					philo_init(t_philo *philo, t_data *data,
+							pthread_mutex_t *forks, char **av);
 void					data_init(t_data *data, t_philo *philo);
 void					ft_forks(t_philo *philo, pthread_mutex_t *forks);
 
@@ -151,7 +150,7 @@ void					ft_usleep(size_t tm, t_philo *philo);
 // bool					ft_dead(t_philo *philo);
 
 // philo behav
-void ft_print_behav(t_philo *philo, t_behav behav);
+void					ft_print_behav(t_philo *philo, t_behav behav);
 void					ft_eat(t_philo *philo);
 void					ft_one_eat(t_philo *philo);
 void					ft_think(t_philo *philo);

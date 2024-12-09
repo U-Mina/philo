@@ -6,28 +6,48 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/29 14:55:23 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/09 21:38:41 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/09 22:00:02 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
 
-void	philo_init(t_philo *philo, t_data *data, pthread_mutex_t *forks)
+/**
+ * @para: num of philo; time_to_die; time_to_eat; time_to_sleep;
+ * [num of philo must eat]
+ * usleep: use millisecd
+ * 1 second = 1,000 ms (milliseconds)
+ * 1 ms = 1,000 us (microseconds)
+ */
+void	parsing(t_philo *philo, char **av)
+{
+	philo->phi_nbr = ft_atoi(av[1]);
+	philo->time_die = ft_atoi(av[2]);
+	philo->time_eat = ft_atoi(av[3]);
+	philo->time_sleep = ft_atoi(av[4]);
+	if (av[5])
+		philo->min_meal = ft_atoi(av[5]);
+	else
+		philo->min_meal = -1;
+}
+void	philo_init(t_philo *philo, t_data *data, pthread_mutex_t *forks, char **av)
 {
 	int	i;
 
 	i = 0;
-	while (i++ < philo->phi_nbr)
+	while (i++ < ft_atoi(av[1]))
 	{
-		philo->id_phi = i + 1;
-		philo->full = false;
-		philo->meal_nbr = 0; // for 5th(optional) input
-		philo->start_time = ft_gettime(MS);
-		philo->last_meal_time = ft_gettime(MS);
-		philo[i].print_mtx = data->print_mtx;
-		philo[i].meal_mtx = data->meal_mtx;
-		philo[i].dead_mtx = data->dead_mtx;
-		philo[i].dead = &data->dead;
+		philo[i].id_phi = i + 1;
+		//philo[i].full = false;
+		philo[i].eating = false;
+		philo[i].meal_nbr = 0;
+		parsing(&philo[i], av);
+		philo[i].start_time = ft_gettime(MS);
+		philo[i].last_meal_time = ft_gettime(MS);
+		philo[i].print_mtx = &data->print_mtx;
+		philo[i].meal_mtx = &data->meal_mtx;
+		philo[i].dead_mtx = &data->dead_mtx;
+		philo[i].dead = &data->dead_flg;
 		philo[i].l_fork = &forks[i]; // for 5th(optional) input
 		if (i == 0)
 			philo[i].r_fork = &forks[philo[i].phi_nbr - 1]; // a circle
@@ -55,11 +75,11 @@ void	philo_init(t_philo *philo, t_data *data, pthread_mutex_t *forks)
 // pos = id - 1, id ==nbr, pos == INDEX!!
 void	data_init(t_data *data, t_philo *philo)
 {
-	data->dead = false;
+	data->dead_flg = false;
 	data->philo = philo;
-	mtx_action(data->dead_mtx, INIT);
-	mtx_action(data->meal_mtx, INIT);
-	mtx_action(philo->dead_mtx, INIT);
+	mtx_action(&data->dead_mtx, INIT);
+	mtx_action(&data->meal_mtx, INIT);
+	mtx_action(&data->print_mtx, INIT);
 }
 
 /**
