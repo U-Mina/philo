@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   timestamp.c                                        :+:      :+:    :+:   */
+/*   time.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/04 18:24:08 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/09 20:25:13 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/09 21:18:44 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,38 +14,41 @@
 
 size_t ft_gettime(t_time tm)
 {
-	struct timeval t_val;
-	if (gettimeofday(&t_val, NULL) != 0)
+	struct timeval time;
+	if (gettimeofday(&time, NULL) != 0)
 		ft_error("gettimeofday fail");
 	if (tm == MS)
-		return ((t_val.tv_sec * 1000) + (t_val.tv_usec / 1000));
+		return ((time.tv_sec * 1000) + (time.tv_usec / 1000));
 	else if (tm == US)
-		return ((t_val.tv_sec * 1000000) + t_val.tv_usec);
+		return ((time.tv_sec * 1000000) + time.tv_usec);
 	else
 		ft_error("invalid time input");
 	return (2);
 }
-
+/**
 // accurate usleep
-void ft_usleep(long tm, t_philo *philo)
+	// tm_pass = timestamp(US) - start;
+	// tm_left = tm - tm_pass;
+	// if (tm_left < 1000)
+	// 	usleep (tm/2);
+	else
+	{
+		while (ft_gettime(US) - start < tm)
+			;
+	}
+*/
+void ft_usleep(size_t tm, t_philo *philo)
 {
-	long start;
-	// long tm_pass;
-	// long tm_left;
+	size_t start;
 	
-	start = ft_gettime(US);
-	while (ft_gettime(US) - start < tm)
+	start = ft_gettime(MS);
+	while (ft_gettime(MS) - start < tm)
 	{
 		if (ft_finish(philo))
 			break ;
-		// tm_pass = timestamp(US) - start;
-		// tm_left = tm - tm_pass;
-		// if (tm_left < 1000)
-		// 	usleep (tm/2);
 		else
-		{
-			while (ft_gettime(US) - start < tm)
-				;
-		}
+			usleep(500);
 	}
+	return (0);
 }
+

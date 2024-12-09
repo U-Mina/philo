@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/06 16:16:55 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/09 20:30:35 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/09 20:40:58 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,6 +58,9 @@ void ft_print_behav(t_philo *philo, t_behav behav)
  * (2) print, eat, update 'last_meal_time', update 'meal_nbr',
 	update bool 'full'
  * (3) release fork
+		// mtx_action(&philo->meal_mtx, LOCK);
+		// philo->full = true;
+		// mtx_action(&philo->meal_mtx, UNLOCK);
  */
 void	ft_eat(t_philo *philo)
 {
@@ -72,37 +75,34 @@ void	ft_eat(t_philo *philo)
 	philo->meal_nbr++;
 	mtx_action(&philo->meal_mtx, UNLOCK);
 	ft_usleep(philo->time_eat, philo);
-
+	philo->eating = false;
 	
-	if (philo->meal_nbr == philo->data->min_meal) // && min_meal >0 check ??
+	if (philo->meal_nbr == philo->min_meal) // checked in monitor?
 	{
-		mtx_action(&philo->mtx_phi, LOCK);
-		philo->full = true;
-		mtx_action(&philo->mtx_phi, UNLOCK);
+		set_bool(philo->meal_mtx, &philo->full, true);
 	}
-	mtx_action(&philo->first_fork->fork, UNLOCK);
-	mtx_action(&philo->sed_fork->fork, UNLOCK);
+	mtx_action(&philo->r_fork, UNLOCK);
+	mtx_action(&philo->l_fork, UNLOCK);
 	// finish eating, release fork
 }
 
 /**
  * same with ft_dining, synchr - update last meal - update working thread nbr
  * lock First fork
- */
-void *ft_one_eat(t_philo *philo)
-{
-	mtx_action(&philo->mtx_phi, CREATE);
-	
+	mtx_action(philo[0], CREATE);
 	ft_check_syn(philo->data);
 	set_val(&philo->mtx_phi, &philo->last_meal_time, ft_gettime(MS));
-	mtx_action(philo->data->data_mtx, LOCK);
 	philo->data->wk_nbr++;
 	mtx_action(philo->data->data_mtx, UNLOCK);
 	
 //mtx_action(&philo->first_fork->fork, LOCK);
+ */
+void *ft_one_eat(t_philo *philo)
+{
+	mtx_action(philo->r_fork, LOCK);
 	ft_print_behav(philo, TAKE_F);
-	while (!ft_finish(philo->data))
-		usleep(200);
+	ft_usleep(philo->time_die, philo);
+	mtx_action(philo->r_fork, UNLOCK);
 	return (NULL);
 }
 
