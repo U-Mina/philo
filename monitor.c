@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/08 16:18:19 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/10 06:22:56 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/10 07:20:01 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,48 +28,45 @@ void	*ft_monitor(void *val)
 	philo = (t_philo *)val;
 	while (1)
 	{
-		if (check_all_died(philo) || reach_min_meal(philo))//debug
+		if (check_all_died(philo) == 1 || reach_min_meal(philo) == 1)
 			break ;
 	}
 	return (val); //todo: or return philo? or NULL?
 }
 
-bool ft_dead(t_philo *philo)
+int ft_dead(t_philo *philo, size_t tm_die) //todo how about rm time var, try later
 {
-	size_t tm_die;
-
-	tm_die = philo->time_die;
-	mtx_action(philo->meal_mtx, LOCK);
-	if (ft_gettime() - philo->last_meal_time >= philo->time_die
-		&& philo->eating != true)
-		return (mtx_action(philo->meal_mtx, UNLOCK), true); // or return 1 as dead
-	return (false);
+	pthread_mutex_lock(philo->meal_mtx);
+	if (ft_gettime() - philo->last_meal_time >= tm_die
+		&& philo->eating == 0)
+	{
+		pthread_mutex_unlock(philo->meal_mtx);
+		return (1); // or return 1 as dead
+	}
+	pthread_mutex_unlock(philo->meal_mtx);
+	return (0);
 }
-/**
-* set_bool(philo->dead_mtx, philo->dead, true); //set dead flg as true/1
-// pthread_mutex_lock(philo[0].dead_mtx);
-// pthread_mutex_unlock(philo[0].dead_mtx);
-*/
-bool check_all_died(t_philo *philo)
+
+int check_all_died(t_philo *philo)
 {
 	int i;
 
 	i = 0;
 	while (i++ < philo[0].phi_nbr)
 	{
-		if (ft_dead(&philo[i]))
+		if (ft_dead(&philo[i], philo[i].time_die))
 		{
 			ft_print_behav(&philo[i], philo[i].id_phi, "dead");
-			mtx_action(philo[0].dead_mtx, LOCK);
-			*philo->dead = true;
-			mtx_action(philo[0].dead_mtx, UNLOCK);
-			return (true);
+			pthread_mutex_lock(philo[0].dead_mtx);
+			*philo->dead = 1;
+			pthread_mutex_unlock(philo[0].dead_mtx);
+			return (1);
 		}
 	}
-	return (false);
+	return (0);
 }
 
-bool reach_min_meal(t_philo *philo)
+int reach_min_meal(t_philo *philo)
 {
 	int i;
 	int finish_nbr;
@@ -77,22 +74,22 @@ bool reach_min_meal(t_philo *philo)
 	i = 0;
 	finish_nbr = 0;
 	if (philo[0].min_meal == -1) // no para, unlimted eating
-		return (false);
+		return (0);
 	while (i++ < philo[0].phi_nbr)
 	{
-		mtx_action(philo[i].meal_mtx, LOCK);
+		pthread_mutex_lock(philo[i].meal_mtx);
 		if (philo[i].meal_nbr >= philo[i].min_meal)
 			finish_nbr++;
-		mtx_action(philo[i].meal_mtx, UNLOCK);
+		pthread_mutex_unlock(philo[i].meal_mtx);
 	}
 	if (finish_nbr == philo[0].phi_nbr)
 	{
-		mtx_action(philo[0].dead_mtx, LOCK);
-		*philo->dead = true;
-		mtx_action(philo[0].dead_mtx, UNLOCK);
-		return (true);
+		pthread_mutex_lock(philo[0].dead_mtx);
+		*philo->dead = 1;
+		pthread_mutex_unlock(philo[0].dead_mtx);
+		return (1);
 	}
-	return (false);
+	return (0);
 }
 
 	// set_bool(philo->dead_mtx, philo->dead, true);

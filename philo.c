@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/29 14:54:39 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/10 06:48:08 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/10 07:41:34 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,11 +20,9 @@
 int main(int ac, char **av)
 {
 	t_data data;
-	t_philo *philo;
-	pthread_mutex_t *forks;
+	t_philo philo[INT_MAX];
+	pthread_mutex_t forks[INT_MAX];
 
-	philo = NULL;
-	forks = NULL;
 	if (ac != 5 && ac != 6)
 	{
 		ft_error("Invali input of Parameter.\n");
@@ -32,7 +30,7 @@ int main(int ac, char **av)
 	// if (!ft_check_input())
 	// parsing(philo, av);
 	data_init(&data, philo);
-	ft_forks(philo, forks);
+	ft_forks(ft_atoi(av[1]), forks);
 	philo_init(philo, &data, forks, av);
 	thread_create(&data, forks);
 	ft_clean(&data, forks);

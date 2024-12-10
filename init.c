@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/29 14:55:23 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/10 06:43:17 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/10 07:07:23 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,8 +38,7 @@ void	philo_init(t_philo *philo, t_data *data, pthread_mutex_t *forks, char **av)
 	while (i++ < ft_atoi(av[1]))
 	{
 		philo[i].id_phi = i + 1;
-		//philo[i].full = false;
-		philo[i].eating = false;
+		philo[i].eating = 0;
 		philo[i].meal_nbr = 0;
 		parsing(&philo[i], av);
 		philo[i].start_time = ft_gettime();
@@ -75,24 +74,25 @@ void	philo_init(t_philo *philo, t_data *data, pthread_mutex_t *forks, char **av)
 // pos = id - 1, id ==nbr, pos == INDEX!!
 void	data_init(t_data *data, t_philo *philo)
 {
-	data->dead_flg = false;
+	data->dead_flg = 0;
 	data->philo = philo;
-	mtx_action(&data->dead_mtx, INIT);
-	mtx_action(&data->meal_mtx, INIT);
-	mtx_action(&data->print_mtx, INIT);
+	pthread_mutex_init(&data->dead_mtx, NULL);
+	pthread_mutex_init(&data->print_mtx, NULL);
+	pthread_mutex_init(&data->meal_mtx, NULL);
+	// mtx_action(&data->dead_mtx, INIT);
+	// mtx_action(&data->meal_mtx, INIT);
+	// mtx_action(&data->print_mtx, INIT);
 }
 
 /**
  * pos = id - 1, id ==nbr, phi_pos == INDEX
  * even philo takes from left (1st) fork
  */
-void	ft_forks(t_philo *philo, pthread_mutex_t *forks)
+void	ft_forks(int phi_nbr, pthread_mutex_t *forks)
 {
 	int	i;
-	int	phi_nbr;
 
 	i = 0;
-	phi_nbr = philo->phi_nbr;
 	while (i++ < phi_nbr)
-		mtx_action(&forks[i], INIT);
+		pthread_mutex_init(&forks[i], NULL);
 }
