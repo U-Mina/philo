@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/06 16:16:55 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/09 21:35:11 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/10 06:50:52 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,28 +30,18 @@
 // }
 // mtx_action(philo->data->behav_mtx, UNLOCK);
  */
-void ft_print_behav(t_philo *philo, t_behav behav)
+void ft_print_behav(t_philo *philo, int nb, char *s)
 {
 	size_t tm_pass;
 	
 	mtx_action(philo->print_mtx, LOCK);
-	tm_pass = ft_gettime(MS) - philo->start_time;
+	tm_pass = ft_gettime() - philo->start_time;
 	if (!ft_finish(philo))
 	{
-		if (behav == TAKE_F)
-		printf("%ld" "Philo No. %d takes a fork.\n", tm_pass, philo->id_phi);
-		else if (behav == EAT)
-			printf("%ld" "Philo No. %d is eating.\n", tm_pass, philo->id_phi);
-		else if (behav == SLEEP)
-			printf("%ld" "Philo No. %d is sleeping.\n", tm_pass, philo->id_phi);
-		else if (behav == THINK)
-			printf("%ld" "Philo No. %d is thinking.\n", tm_pass, philo->id_phi);
-		else if (behav == DIED)
-			printf("%ld" "Philo No. %d died.\n", tm_pass, philo->id_phi);
+		printf("%zu %d %s\n", tm_pass, nb, s);
 	}
 	mtx_action(philo->print_mtx, UNLOCK);
 }
-
 
 /**
  * (1) take fork (mtx 2 forks)
@@ -65,22 +55,17 @@ void ft_print_behav(t_philo *philo, t_behav behav)
 void	ft_eat(t_philo *philo)
 {
 	mtx_action(philo->r_fork, LOCK);
-	ft_print_behav(philo, TAKE_F);
+	ft_print_behav(philo, philo->id_phi, "takes a fork");
 	mtx_action(philo->l_fork, LOCK);
-	ft_print_behav(philo, TAKE_F);
+	ft_print_behav(philo, philo->id_phi, "takes second fork");
 	philo->eating = true;
-	ft_print_behav(philo, EAT);
+	ft_print_behav(philo, philo->id_phi, "is eating");
 	mtx_action(philo->meal_mtx, LOCK);
-	philo->last_meal_time = ft_gettime(MS);
+	philo->last_meal_time = ft_gettime();
 	philo->meal_nbr++;
 	mtx_action(philo->meal_mtx, UNLOCK);
 	ft_usleep(philo->time_eat, philo);
 	philo->eating = false;
-	
-	if (philo->meal_nbr == philo->min_meal) // checked in monitor?
-	{
-		set_bool(philo->meal_mtx, &philo->full, true);
-	}
 	mtx_action(philo->r_fork, UNLOCK);
 	mtx_action(philo->l_fork, UNLOCK);
 	// finish eating, release fork
@@ -100,7 +85,7 @@ void	ft_eat(t_philo *philo)
 void ft_one_eat(t_philo *philo)
 {
 	mtx_action(philo->r_fork, LOCK);
-	ft_print_behav(philo, TAKE_F);
+	ft_print_behav(philo, philo->id_phi, "takes a fork");
 	ft_usleep(philo->time_die, philo);
 	mtx_action(philo->r_fork, UNLOCK);
 	// return (NULL);
@@ -108,11 +93,11 @@ void ft_one_eat(t_philo *philo)
 
 void	ft_think(t_philo *philo)
 {
-	ft_print_behav(philo, THINK);
+	ft_print_behav(philo, philo->id_phi, "is thinking");
 }
 
 void	ft_sleep(t_philo *philo)
 {
-	ft_print_behav(philo, SLEEP);
+	ft_print_behav(philo, philo->id_phi, "is sleeping");
 	ft_usleep(philo->time_sleep, philo);
 }

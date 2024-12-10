@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/29 14:09:45 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/09 22:10:53 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/10 06:47:32 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ typedef struct s_philo
 {
 	pthread_t			thread_id;
 	int					id_phi;
-	bool				eating;
+	bool				eating; // is eating
 	int					meal_nbr;
 	int					phi_nbr;
 	int					min_meal;
@@ -79,38 +79,38 @@ typedef struct s_data
 	pthread_mutex_t		dead_mtx;
 }						t_data;
 
-typedef enum s_behav
-{
-	EAT,
-	SLEEP,
-	THINK,
-	TAKE_F,
-	DIED
-}						t_behav;
+// typedef enum s_behav
+// {
+// 	EAT,
+// 	SLEEP,
+// 	THINK,
+// 	TAKE_F,
+// 	DIED
+// }						t_behav;
 
 // // enum for clearer code
 typedef enum
 {
-	CREATE,
-	JOIN,
-	DETACH,
+	// CREATE,
+	// JOIN,
+	// DETACH,
 	INIT,
 	LOCK,
 	UNLOCK,
 	DESTROY
 }						ACTION;
 
-typedef enum s_time
-{
-	MS, // milliseconds
-	US  // microseconds
-}						t_time;
+// typedef enum s_time
+// {
+// 	MS, // milliseconds
+// 	US  // microseconds
+// }						t_time;
 
 // safe create
 void					mtx_action(pthread_mutex_t *mtx, int ACTION);
 bool					ft_finish(t_philo *philo);
 void					*ft_behav(void *val);
-int						thread_create(t_data *data);
+int	thread_create(t_data *data, pthread_mutex_t *forks);
 
 // safe malloc
 // void					*malloc_safe(size_t size);
@@ -140,7 +140,7 @@ bool					reach_min_meal(t_philo *philo);
 // void				ft_check_syn(t_data *data);
 
 // time
-size_t					ft_gettime(t_time tm);
+size_t					ft_gettime();
 void					ft_usleep(size_t tm, t_philo *philo);
 
 // philo utils
@@ -150,7 +150,7 @@ void					ft_usleep(size_t tm, t_philo *philo);
 // bool					ft_dead(t_philo *philo);
 
 // philo behav
-void					ft_print_behav(t_philo *philo, t_behav behav);
+void ft_print_behav(t_philo *philo, int nb, char *s);
 void					ft_eat(t_philo *philo);
 void					ft_one_eat(t_philo *philo);
 void					ft_think(t_philo *philo);

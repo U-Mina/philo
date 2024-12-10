@@ -6,25 +6,35 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/04 18:24:08 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/09 21:46:33 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/10 06:50:16 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
 
-size_t ft_gettime(t_time tm)
+size_t ft_gettime()
 {
 	struct timeval time;
 	if (gettimeofday(&time, NULL) != 0)
 		ft_error("gettimeofday fail");
-	if (tm == MS)
-		return ((time.tv_sec * 1000) + (time.tv_usec / 1000));
-	else if (tm == US)
-		return ((time.tv_sec * 1000000) + time.tv_usec);
-	else
-		ft_error("invalid time input");
-	return (2);
+return ((time.tv_sec * 1000) + (time.tv_usec / 1000));
+
 }
+
+void ft_usleep(size_t tm, t_philo *philo)
+{
+	size_t start;
+	
+	start = ft_gettime();
+	while (ft_gettime() - start < tm)
+	{
+		if (ft_finish(philo))
+			break ;
+		else
+			usleep(500);
+	}
+}
+
 /**
 // accurate usleep
 	// tm_pass = timestamp(US) - start;
@@ -37,16 +47,3 @@ size_t ft_gettime(t_time tm)
 			;
 	}
 */
-void ft_usleep(size_t tm, t_philo *philo)
-{
-	size_t start;
-	
-	start = ft_gettime(MS);
-	while (ft_gettime(MS) - start < tm)
-	{
-		if (ft_finish(philo))
-			break ;
-		else
-			usleep(500);
-	}
-}

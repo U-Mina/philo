@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/29 14:55:23 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/09 22:00:02 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/10 06:43:17 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,8 +42,8 @@ void	philo_init(t_philo *philo, t_data *data, pthread_mutex_t *forks, char **av)
 		philo[i].eating = false;
 		philo[i].meal_nbr = 0;
 		parsing(&philo[i], av);
-		philo[i].start_time = ft_gettime(MS);
-		philo[i].last_meal_time = ft_gettime(MS);
+		philo[i].start_time = ft_gettime();
+		philo[i].last_meal_time = ft_gettime();
 		philo[i].print_mtx = &data->print_mtx;
 		philo[i].meal_mtx = &data->meal_mtx;
 		philo[i].dead_mtx = &data->dead_mtx;

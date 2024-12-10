@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/29 14:54:39 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/09 22:15:56 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/10 06:48:08 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,10 +31,10 @@ int main(int ac, char **av)
 	}
 	// if (!ft_check_input())
 	// parsing(philo, av);
-	philo_init(philo, &data, forks);
 	data_init(&data, philo);
 	ft_forks(philo, forks);
-	thread_create(&data);
+	philo_init(philo, &data, forks, av);
+	thread_create(&data, forks);
 	ft_clean(&data, forks);
 	return (0);
 }
