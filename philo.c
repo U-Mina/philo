@@ -5,26 +5,23 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/11/29 14:54:39 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/10 07:48:36 by ewu              ###   ########.fr       */
+/*   Created: 2024/12/10 14:46:08 by ewu               #+#    #+#             */
+/*   Updated: 2024/12/10 15:13:37 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
 
-
-/**
- * take: num of philo; time_to_die; time_to_eat; time_to_sleep;
- * [num of philo must eat]
- */
 int main(int ac, char **av)
 {
-	t_data data;
 	t_philo philo[INT_MAX];
+	t_data data[INT_MAX];
 	pthread_mutex_t forks[INT_MAX];
-
+	
 	if (ac != 5 && ac != 6)
-		ft_error("Invali input of Parameter.\n");
+		ft_error("Invalid number of parameter.\n");
+	if (ft_check_input(av))
+		return (1);
 	data_init(&data, philo);
 	ft_forks(ft_atoi(av[1]), forks);
 	philo_init(philo, &data, forks, av);
@@ -32,12 +29,5 @@ int main(int ac, char **av)
 	ft_clean(&data, forks);
 	return (0);
 }
-
-		// //do smth
-		// (1) ft_parse input (str to nbr?)
-		// 	+ ft_atol(chat *s)
-		// 	+ check int min/max
-		// 	+ timestamp;
-		// (2) data init
-		// (3) execution
-		// (4) clean
+//check_input
+//check_valid

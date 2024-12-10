@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/11/29 14:55:23 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/10 07:47:21 by ewu              ###   ########.fr       */
+/*   Created: 2024/12/10 14:45:37 by ewu               #+#    #+#             */
+/*   Updated: 2024/12/10 15:12:45 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,9 +15,6 @@
 /**
  * @para: num of philo; time_to_die; time_to_eat; time_to_sleep;
  * [num of philo must eat]
- * usleep: use millisecd
- * 1 second = 1,000 ms (milliseconds)
- * 1 ms = 1,000 us (microseconds)
  */
 void	parsing(t_philo *philo, char **av)
 {
@@ -30,23 +27,25 @@ void	parsing(t_philo *philo, char **av)
 	else
 		philo->min_meal = -1;
 }
-void	philo_init(t_philo *philo, t_data *data, pthread_mutex_t *forks, char **av)
+
+void	philo_init(t_philo *philo, t_data *data, pthread_mutex_t *forks,
+		char **av)
 {
-	int	i;
+	int i;
 
 	i = 0;
-	while (i++ < ft_atoi(av[1]))
+	while (i < ft_atoi(av[1]))
 	{
-		philo[i].id_phi = i + 1;
+		philo[i].phi_id = i + 1;
 		philo[i].eating = 0;
 		philo[i].meal_nbr = 0;
 		parsing(&philo[i], av);
+		philo[i].dead = &data->dead_flg;
 		philo[i].start_time = ft_gettime();
 		philo[i].last_meal_time = ft_gettime();
 		philo[i].print_mtx = &data->print_mtx;
 		philo[i].meal_mtx = &data->meal_mtx;
 		philo[i].dead_mtx = &data->dead_mtx;
-		philo[i].dead = &data->dead_flg;
 		philo[i].l_fork = &forks[i]; // for 5th(optional) input
 		if (i == 0)
 			philo[i].r_fork = &forks[philo[i].phi_nbr - 1]; // a circle
@@ -55,24 +54,7 @@ void	philo_init(t_philo *philo, t_data *data, pthread_mutex_t *forks, char **av)
 	}
 }
 
-// int pthread_create(pthread_t *thread, const pthread_attr_t *attr,
-// 	void *(*start_routine)(void *), void *arg)
-// // int pthread_mutex_init(pthread_mutex_t *mutex,
-// 	const pthread_mutexattr_t *attr)
-
-// data init: init all the data from t_data
-// philo_init: init data needed for t_philo (id, num, last eat time, fork...)
-// assign_fork(t_philo * philo, t_fork *fork, int pos):
-// right_fork = phi_id - 1
-// left = [philo_pos + 1] % nbr_philo
-// odd&even pick fork differently
-// init mutex
-
-// right_fork = phi_id - 1 (==philo_pos)
-// left = [philo_pos + 1] % nbr_philo
-// odd&even pick fork differently
-// pos = id - 1, id ==nbr, pos == INDEX!!
-void	data_init(t_data *data, t_philo *philo)
+void data_init(t_data *data, t_philo *philo)
 {
 	data->dead_flg = 0;
 	data->philo = philo;
@@ -81,13 +63,9 @@ void	data_init(t_data *data, t_philo *philo)
 	pthread_mutex_init(&data->meal_mtx, NULL);
 }
 
-/**
- * pos = id - 1, id ==nbr, phi_pos == INDEX
- * even philo takes from left (1st) fork
- */
-void	ft_forks(int phi_nbr, pthread_mutex_t *forks)
+void forks(int phi_nbr, pthread_mutex_t *forks)
 {
-	int	i;
+	int i;
 
 	i = 0;
 	while (i < phi_nbr)
