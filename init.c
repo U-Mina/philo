@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/29 14:55:23 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/10 07:07:23 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/10 07:47:21 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,9 +79,6 @@ void	data_init(t_data *data, t_philo *philo)
 	pthread_mutex_init(&data->dead_mtx, NULL);
 	pthread_mutex_init(&data->print_mtx, NULL);
 	pthread_mutex_init(&data->meal_mtx, NULL);
-	// mtx_action(&data->dead_mtx, INIT);
-	// mtx_action(&data->meal_mtx, INIT);
-	// mtx_action(&data->print_mtx, INIT);
 }
 
 /**
@@ -93,6 +90,9 @@ void	ft_forks(int phi_nbr, pthread_mutex_t *forks)
 	int	i;
 
 	i = 0;
-	while (i++ < phi_nbr)
+	while (i < phi_nbr)
+	{
 		pthread_mutex_init(&forks[i], NULL);
+		i++;
+	}
 }

@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/06 16:16:55 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/10 07:25:28 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/10 07:56:13 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ void	ft_eat(t_philo *philo)
 	ft_print_behav(philo, philo->id_phi, "takes a fork");
 	if (philo->phi_nbr == 1)
 	{
-		ft_usleep(philo->time_die, philo);
+		ft_usleep(philo->time_die);
 		pthread_mutex_unlock(philo->r_fork);
 		return ;
 	}
@@ -46,7 +46,7 @@ void	ft_eat(t_philo *philo)
 	philo->last_meal_time = ft_gettime();
 	philo->meal_nbr++;
 	pthread_mutex_unlock(philo->meal_mtx);
-	ft_usleep(philo->time_eat, philo);
+	ft_usleep(philo->time_eat);
 	philo->eating = 0;
 	pthread_mutex_unlock(philo->l_fork);
 	pthread_mutex_unlock(philo->r_fork);
@@ -70,5 +70,5 @@ void	ft_think(t_philo *philo)
 void	ft_sleep(t_philo *philo)
 {
 	ft_print_behav(philo, philo->id_phi, "is sleeping");
-	ft_usleep(philo->time_sleep, philo);
+	ft_usleep(philo->time_sleep);
 }

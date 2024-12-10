@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/04 18:24:08 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/10 07:37:50 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/10 07:57:29 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,17 +21,14 @@ size_t ft_gettime()
 
 }
 
-void ft_usleep(size_t tm, t_philo *philo)
+void ft_usleep(size_t tm)
 {
 	size_t start;
 	
 	start = ft_gettime();
 	while (ft_gettime() - start < tm)
 	{
-		if (ft_finish(philo))
-			break ;
-		else
-			usleep(500);
+		usleep(500);
 	}
 }
 

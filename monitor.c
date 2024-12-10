@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/08 16:18:19 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/10 07:20:01 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/10 07:51:48 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,7 @@ int check_all_died(t_philo *philo)
 	int i;
 
 	i = 0;
-	while (i++ < philo[0].phi_nbr)
+	while (i < philo[0].phi_nbr)
 	{
 		if (ft_dead(&philo[i], philo[i].time_die))
 		{
@@ -62,6 +62,7 @@ int check_all_died(t_philo *philo)
 			pthread_mutex_unlock(philo[0].dead_mtx);
 			return (1);
 		}
+		i++;
 	}
 	return (0);
 }
@@ -75,12 +76,13 @@ int reach_min_meal(t_philo *philo)
 	finish_nbr = 0;
 	if (philo[0].min_meal == -1) // no para, unlimted eating
 		return (0);
-	while (i++ < philo[0].phi_nbr)
+	while (i < philo[0].phi_nbr)
 	{
 		pthread_mutex_lock(philo[i].meal_mtx);
 		if (philo[i].meal_nbr >= philo[i].min_meal)
 			finish_nbr++;
 		pthread_mutex_unlock(philo[i].meal_mtx);
+		i++;
 	}
 	if (finish_nbr == philo[0].phi_nbr)
 	{

@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/03 21:13:26 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/10 07:32:55 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/10 08:01:13 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ void	*ft_behav(void *val)
 
 	philo = (t_philo *)val;
 	if (philo->id_phi % 2 == 0)
-		ft_usleep(1, philo);
+		ft_usleep(1);
 	while (!ft_finish(philo))
 	{
 		ft_eat(philo);
@@ -55,7 +55,7 @@ int	thread_create(t_data *data, pthread_mutex_t *forks)
 		ft_clean(data, forks);
 	}
 	i = 0;
-	while (i++ < data->philo[0].phi_nbr) // or: data->philo->phi_nbr?
+	while (i < data->philo[0].phi_nbr) // or: data->philo->phi_nbr?
 	{
 		if (pthread_create(&data->philo[i].thread_id, NULL, &ft_behav,
 				&data->philo[i]) != 0)
@@ -63,14 +63,16 @@ int	thread_create(t_data *data, pthread_mutex_t *forks)
 			write(2, "Fail in creating thread.\n", 26);
 			ft_clean(data, forks);
 		}
+		i++;
 	}
 	i = 0;
 	if (pthread_join(monitor, NULL) != 0)
 		ft_error("Error in joining.\n");
-	while (i++ < data->philo[0].phi_nbr)
+	while (i < data->philo[0].phi_nbr)
 	{
 		if (pthread_join(data->philo[i].thread_id, NULL) != 0)
 			ft_clean(data, forks);
+		i++;
 	}
 	return (0);
 }
