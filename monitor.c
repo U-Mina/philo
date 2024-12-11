@@ -6,31 +6,31 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 15:13:54 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/11 14:22:45 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/11 15:13:29 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
 
-void *ft_monitor(void *val)
-{
-	t_philo *philo;
+// void *ft_monitor(void *val)
+// {
+// 	t_philo *philo;
 
-	philo = (t_philo *)val;
-	while (1)
-	{
-		if (ft_dead(philo))
-			break ;
-	}
-	return (NULL);
-}
+// 	philo = (t_philo *)val;
+// 	while (1)
+// 	{
+// 		if (ft_dead(philo))
+// 			break ;
+// 	}
+// 	return (NULL);
+// }
 
 int ft_dead(t_philo *philo)
 {
 	if (philo->meal_nbr >= philo->min_meal)
 		return (1);
 	pthread_mutex_lock(philo->dead_mtx);
-	if (philo->dead_flg)
+	if (*philo->dead_flg)
 	{
 		pthread_mutex_unlock(philo->dead_mtx);
 		return (1);

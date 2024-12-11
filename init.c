@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 14:45:37 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/11 14:41:42 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/11 15:03:06 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,18 +64,20 @@ void	lock_init(t_philo *philo, pthread_mutex_t *forks,
 	int phi_pos;
 	int i;
 
-	i = 0;
 	phi_pos = 0;
-	while (phi_pos++ < philo->phi_nbr)
+	while (phi_pos < philo->phi_nbr)
 	{
 		philo[phi_pos].l_fork = &forks[phi_pos];
 		philo[phi_pos].r_fork = &forks[(phi_pos + 1) % philo->phi_nbr];
+		phi_pos++;
 	}
-	while (i++ < philo->phi_nbr)
+	i = 0;
+	while (i < philo->phi_nbr)
 	{
 		pthread_mutex_init(philo[i].l_fork, NULL);
 		pthread_mutex_init(philo[i].r_fork, NULL);
 		philo[i].dead_mtx = dead_mtx;
+		i++;
 	}
 	pthread_mutex_init(dead_mtx, NULL);
 }

@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 16:18:13 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/11 14:37:50 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/11 15:13:51 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,48 +24,79 @@
 void ft_create_thread(t_philo *philo)
 {
 	int i;
+	
 	i = 0;
-	while (i++ < philo->phi_nbr)
+	while (i < philo->phi_nbr)
 	{
 		if (pthread_create(&philo[i].thread, NULL, &ft_thread_behav,
 				&philo[i]) != 0)
 			ft_error("Fail to create thread.\n");
-		ft_usleep(100);
+		i++;
+		usleep(100);
 	}
 	if (ft_dead(philo))
 		return ;
 	i = 0;
-	while (i++ < philo->phi_nbr)
+	while (i < philo->phi_nbr)
 	{
 		if (pthread_join(philo[i].thread, NULL) != 0)
 			ft_error("Fail to join thread.\n");
+		i++;
 	}
 }
 
+// if (philo->phi_id % 2 == 0) // avoid race
+// 	ft_usleep(1);
 void *ft_thread_behav(void *val)
 {
 	t_philo *philo;
-	
 	philo = (t_philo *)val;
-	if (philo->phi_id % 2 == 0) // avoid race
-		ft_usleep(1);
-	while (1)
+	if (philo->phi_nbr == 1 && ft_dead(philo) != 1)
 	{
-		if (ft_dead(philo))
-			break ;
-		ft_eat(philo);
-		ft_sleep(philo);
-		ft_think(philo);
+		pthread_mutex_lock(philo->l_fork);
+		ft_print_behav(philo, philo->phi_id, "takes a fork");
+		while (ft_dead(philo) != 1)
+			;
+		pthread_mutex_unlock(philo->l_fork);
 	}
-	return (val);
+	else
+	{
+		while (1)
+		{
+			if (ft_dead(philo))
+				break ;
+			ft_eat(philo);
+			ft_sleep(philo);
+			ft_think(philo);
+		}
+	}
+	return (NULL);
 }
 
-void *malloc_safe(size_t size)
+int ft_dead(t_philo *philo)
 {
-	void *res;
-
-	res = malloc(size);
-	if (res == NULL)
-		ft_error("Malloc failed.\n");
-	return (res);
+	if (philo->meal_nbr >= philo->min_meal)
+		return (1);
+	pthread_mutex_lock(philo->dead_mtx);
+	if (*philo->dead_flg)
+	{
+		pthread_mutex_unlock(philo->dead_mtx);
+		return (1);
+	}
+	pthread_mutex_unlock(philo->dead_mtx);
+	if (ft_gettime() - philo->last_meal_time >= philo->time_die)
+	{
+		ft_print_behav(philo, philo->phi_id, "died\n");
+		return (1); // or return 1 as dead
+	}
+	return (0);
 }
+// void *malloc_safe(size_t size)
+// {
+// 	void *res;
+
+// 	res = malloc(size);
+// 	if (res == NULL)
+// 		ft_error("Malloc failed.\n");
+// 	return (res);
+// }

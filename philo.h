@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/29 14:09:45 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/11 14:41:02 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/11 15:14:21 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,7 +66,8 @@ void				ft_sleep(t_philo *philo);
 //create utils
 void *ft_thread_behav(void *val);
 void ft_create_thread(t_philo *philo);
-void *malloc_safe(size_t size);
+//void *malloc_safe(size_t size);
+int					ft_dead(t_philo *philo);
 
 //int
 int	ft_check_input(char **av);
@@ -87,10 +88,9 @@ void				ft_error(char *s);
 void				ft_clean(t_philo *philo, pthread_mutex_t *forks, pthread_mutex_t *dead_mtx);
 
 //monitor
-void				*ft_monitor(void *val);
-int					ft_dead(t_philo *philo);
-int					check_all_died(t_philo *philo);
-int					reach_min_meal(t_philo *philo);
+// void				*ft_monitor(void *val);
+// int					check_all_died(t_philo *philo);
+// int					reach_min_meal(t_philo *philo);
 
 //philo.c (main)
 
