@@ -1,16 +1,18 @@
 NAME = philo
 CC = cc 
-CFLAG = -Wall -Werror -Wextra
+CFLAG = -Wall -Werror -Wextra -pthread
 
-SRCS =	behaviour.c create_utils.c init.c input_exit.c \
-		monitor.c philo.c setter_getter.c time.c 
+SRCS =	behav.c creat_util.c init.c io_exit.c \
+		monitor.c philo.c time.c 
 
 OBJS =	$(SRCS:.c=.o)
+
+SANITIZER = -fsanitize=thread
 
 all: $(NAME)
 
 $(NAME): $(OBJS)
-	$(CC) $(CFLAG) -o $(NAME) $(OBJS) 
+	$(CC) $(CFLAG) -o $(NAME) $(OBJS) $(SANITIZER)
 
 %.o: %.c philo.h
 	$(CC) $(CFLAG) -c $< -o $@

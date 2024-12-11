@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/29 14:09:45 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/10 16:34:30 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/11 14:41:02 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ typedef struct s_philo
 	int				meal_nbr;
 	int				min_meal;
 	int				phi_nbr;
-	int				*dead;
+	int				*dead_flg;
 	size_t			last_meal_time;
 	size_t			time_die;
 	size_t			time_eat;
@@ -43,19 +43,19 @@ typedef struct s_philo
 	size_t			start_time;
 	pthread_mutex_t	*r_fork;
 	pthread_mutex_t	*l_fork;
-	pthread_mutex_t	*meal_mtx;
-	pthread_mutex_t	*print_mtx;
+	// pthread_mutex_t	*meal_mtx;
+	// pthread_mutex_t	*print_mtx;
 	pthread_mutex_t	*dead_mtx;
 }					t_philo;
 
-typedef struct s_data
-{
-	int				dead_flg;
-	t_philo			*philo;
-	pthread_mutex_t	meal_mtx;
-	pthread_mutex_t	print_mtx;
-	pthread_mutex_t	dead_mtx;
-}					t_data;
+// typedef struct s_data
+// {
+// 	int				dead_flg;
+// 	t_philo			*philo;
+// 	pthread_mutex_t	meal_mtx;
+// 	pthread_mutex_t	print_mtx;
+// 	pthread_mutex_t	dead_mtx;
+// }					t_data;
 
 //behaviour
 void				ft_eat(t_philo *philo);
@@ -65,22 +65,26 @@ void				ft_sleep(t_philo *philo);
 
 //create utils
 void *ft_thread_behav(void *val);
-int ft_create_thread(t_data *data, pthread_mutex_t *forks);
+void ft_create_thread(t_philo *philo);
+void *malloc_safe(size_t size);
 
 //int
-void				parsing(t_philo *philo, char **av);
-void				philo_init(t_philo *philo, t_data *data,
-						pthread_mutex_t *forks, char **av);
-void				data_init(t_data *data, t_philo *philo);
-void				ft_forks(int phi_nbr, pthread_mutex_t *forks);
+int	ft_check_input(char **av);
+void	data_init(t_philo *philo, char **av);
+void	lock_init(t_philo *philo, pthread_mutex_t *forks,
+		pthread_mutex_t *dead_mtx);
+// void				parsing(t_philo *philo, char **av);
+// void				philo_init(t_philo *philo, t_data *data,
+// 						pthread_mutex_t *forks, char **av);
+// void				data_init(t_data *data, t_philo *philo);
+// void				ft_forks(int phi_nbr, pthread_mutex_t *forks);
 
-//input output and exit
+//io and exit
 int					ft_atoi(char *s);
-int					ft_finish(t_philo *philo);
+//int					ft_finish(t_philo *philo);
 void				ft_print_behav(t_philo *philo, int id, char *s);
 void				ft_error(char *s);
-void				ft_clean(t_data *data, pthread_mutex_t *forks);
-bool				ft_check_input(char *s);
+void				ft_clean(t_philo *philo, pthread_mutex_t *forks, pthread_mutex_t *dead_mtx);
 
 //monitor
 void				*ft_monitor(void *val);

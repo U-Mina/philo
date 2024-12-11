@@ -6,71 +6,107 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 14:45:37 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/10 15:12:45 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/11 14:41:42 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
 
+int	ft_check_input(char **av)
+{
+	int	i;
+	int	j;
+
+	i = 1;
+	while (av[i])
+	{
+		j = 0;
+		while (av[i][j])
+		{
+			if (av[i][j] <= '0' || av[i][j] >= '9')
+				return (0);
+			j++;
+		}
+		i++;
+	}
+	return (1);
+}
+
+void	data_init(t_philo *philo, char **av)
+{
+	int	i;
+	int	*dead_flg;
+
+	i = 0;
+	dead_flg = malloc(sizeof(int));
+	*dead_flg = 0;
+	while (i++ < ft_atoi(av[1]))
+	{
+		philo[i].phi_id = i + 1;
+		philo[i].phi_nbr = ft_atoi(av[1]);
+		philo[i].time_die = ft_atoi(av[2]);
+		philo[i].time_eat = ft_atoi(av[3]);
+		philo[i].time_sleep = ft_atoi(av[4]);
+		if (av[5])
+			philo[i].min_meal = ft_atoi(av[5]);
+		else
+			philo[i].min_meal = -1;
+		philo[i].meal_nbr = 0;
+		philo[i].start_time = ft_gettime();
+		philo[i].last_meal_time = ft_gettime();
+		philo[i].dead_flg = dead_flg;
+	}
+}
+
+void	lock_init(t_philo *philo, pthread_mutex_t *forks,
+		pthread_mutex_t *dead_mtx)
+{
+	int phi_pos;
+	int i;
+
+	i = 0;
+	phi_pos = 0;
+	while (phi_pos++ < philo->phi_nbr)
+	{
+		philo[phi_pos].l_fork = &forks[phi_pos];
+		philo[phi_pos].r_fork = &forks[(phi_pos + 1) % philo->phi_nbr];
+	}
+	while (i++ < philo->phi_nbr)
+	{
+		pthread_mutex_init(philo[i].l_fork, NULL);
+		pthread_mutex_init(philo[i].r_fork, NULL);
+		philo[i].dead_mtx = dead_mtx;
+	}
+	pthread_mutex_init(dead_mtx, NULL);
+}
+
+// void ft_forks(int phi_nbr, pthread_mutex_t *forks)
+// {
+// 	int i;
+
+// 	i = 0;
+// 	while (i < phi_nbr)
+// 	{
+// 		pthread_mutex_init(&forks[i], NULL);
+// 		i++;
+// 	}
+// }
+
 /**
  * @para: num of philo; time_to_die; time_to_eat; time_to_sleep;
  * [num of philo must eat]
  */
-void	parsing(t_philo *philo, char **av)
-{
-	philo->phi_nbr = ft_atoi(av[1]);
-	philo->time_die = ft_atoi(av[2]);
-	philo->time_eat = ft_atoi(av[3]);
-	philo->time_sleep = ft_atoi(av[4]);
-	if (av[5])
-		philo->min_meal = ft_atoi(av[5]);
-	else
-		philo->min_meal = -1;
-}
+// void	parsing(t_philo *philo, char **av)
+// {
+// }
 
-void	philo_init(t_philo *philo, t_data *data, pthread_mutex_t *forks,
-		char **av)
-{
-	int i;
+// void data_init(t_philo *philo, char **av)
+// {
+// 	int *dead_flg;
 
-	i = 0;
-	while (i < ft_atoi(av[1]))
-	{
-		philo[i].phi_id = i + 1;
-		philo[i].eating = 0;
-		philo[i].meal_nbr = 0;
-		parsing(&philo[i], av);
-		philo[i].dead = &data->dead_flg;
-		philo[i].start_time = ft_gettime();
-		philo[i].last_meal_time = ft_gettime();
-		philo[i].print_mtx = &data->print_mtx;
-		philo[i].meal_mtx = &data->meal_mtx;
-		philo[i].dead_mtx = &data->dead_mtx;
-		philo[i].l_fork = &forks[i]; // for 5th(optional) input
-		if (i == 0)
-			philo[i].r_fork = &forks[philo[i].phi_nbr - 1]; // a circle
-		else
-			philo[i].r_fork = &forks[i - 1];
-	}
-}
-
-void data_init(t_data *data, t_philo *philo)
-{
-	data->dead_flg = 0;
-	data->philo = philo;
-	pthread_mutex_init(&data->dead_mtx, NULL);
-	pthread_mutex_init(&data->print_mtx, NULL);
-	pthread_mutex_init(&data->meal_mtx, NULL);
-}
-
-void forks(int phi_nbr, pthread_mutex_t *forks)
-{
-	int i;
-
-	i = 0;
-	while (i < phi_nbr)
-	{
-		pthread_mutex_init(&forks[i], NULL);
-		i++;
-	}
-}
+// 	dead_flg = malloc(sizeof(int));
+// 	*dead_flg = 0;
+// 	pthread_mutex_init(&data->dead_mtx, NULL);
+// 	pthread_mutex_init(&data->print_mtx, NULL);
+// 	pthread_mutex_init(&data->meal_mtx, NULL);
+// }
