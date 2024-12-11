@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 16:18:13 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/11 15:13:51 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/11 16:35:35 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,18 +45,18 @@ void ft_create_thread(t_philo *philo)
 	}
 }
 
-// if (philo->phi_id % 2 == 0) // avoid race
-// 	ft_usleep(1);
+		// while (ft_dead(philo) != 1)
+		// 	;
 void *ft_thread_behav(void *val)
 {
 	t_philo *philo;
+	
 	philo = (t_philo *)val;
 	if (philo->phi_nbr == 1 && ft_dead(philo) != 1)
 	{
 		pthread_mutex_lock(philo->l_fork);
 		ft_print_behav(philo, philo->phi_id, "takes a fork");
-		while (ft_dead(philo) != 1)
-			;
+		ft_usleep(philo, philo->time_die);
 		pthread_mutex_unlock(philo->l_fork);
 	}
 	else
@@ -91,12 +91,12 @@ int ft_dead(t_philo *philo)
 	}
 	return (0);
 }
-// void *malloc_safe(size_t size)
-// {
-// 	void *res;
+void *malloc_safe(size_t size)
+{
+	void *res;
 
-// 	res = malloc(size);
-// 	if (res == NULL)
-// 		ft_error("Malloc failed.\n");
-// 	return (res);
-// }
+	res = malloc(size);
+	if (res == NULL)
+		ft_error("Malloc failed.\n");
+	return (res);
+}

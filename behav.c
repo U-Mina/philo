@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 16:11:23 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/11 15:24:40 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/11 16:07:52 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ void ft_print_behav(t_philo *philo, int id, char *s)
 	if (!*philo->dead_flg)
 		printf("%zu %d %s", tm, id, s);
 	pthread_mutex_unlock(philo->dead_mtx);
-	ft_dead(philo);
+	// ft_dead(philo);
 }
 
 /**
@@ -42,7 +42,7 @@ void	ft_eat(t_philo *philo)
 	philo->meal_nbr++;
 	pthread_mutex_unlock(philo->dead_mtx);
 	ft_print_behav(philo, philo->phi_id, "is eating");
-	ft_usleep(philo->time_eat);
+	ft_usleep(philo, philo->time_eat);
 	pthread_mutex_lock(philo->dead_mtx);
 	philo->last_meal_time = ft_gettime();
 	pthread_mutex_unlock(philo->dead_mtx);
@@ -57,7 +57,7 @@ void	ft_sleep(t_philo *philo)
 	if (ft_dead(philo))
 		return ;
 	ft_print_behav(philo, philo->phi_id, "is sleeping");
-	ft_usleep(philo->time_sleep);
+	ft_usleep(philo, philo->time_sleep);
 }
 
 void	ft_think(t_philo *philo)

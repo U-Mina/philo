@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/29 14:09:45 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/11 15:14:21 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/11 16:32:41 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,8 +43,6 @@ typedef struct s_philo
 	size_t			start_time;
 	pthread_mutex_t	*r_fork;
 	pthread_mutex_t	*l_fork;
-	// pthread_mutex_t	*meal_mtx;
-	// pthread_mutex_t	*print_mtx;
 	pthread_mutex_t	*dead_mtx;
 }					t_philo;
 
@@ -66,7 +64,7 @@ void				ft_sleep(t_philo *philo);
 //create utils
 void *ft_thread_behav(void *val);
 void ft_create_thread(t_philo *philo);
-//void *malloc_safe(size_t size);
+void *malloc_safe(size_t size);
 int					ft_dead(t_philo *philo);
 
 //int
@@ -96,7 +94,7 @@ void				ft_clean(t_philo *philo, pthread_mutex_t *forks, pthread_mutex_t *dead_m
 
 //time
 size_t				ft_gettime(void);
-int				ft_usleep(size_t tm);
+int				ft_usleep(t_philo *philo, size_t tm);
 
 #endif
 // data int and main

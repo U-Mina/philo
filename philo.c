@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 14:46:08 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/11 14:58:07 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/11 16:27:28 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,11 +21,11 @@ int main(int ac, char **av)
 	if (ac != 5 && ac != 6)
 		ft_error("Invalid number of parameter.\n");
 	ft_check_input(av);
-	philo = malloc(sizeof(t_philo) * ft_atoi(av[1]));
-	forks = malloc(sizeof(pthread_mutex_t)* ft_atoi(av[1]));
-	dead_mtx = malloc(sizeof(pthread_mutex_t));
-	if (philo == NULL || forks == NULL || dead_mtx == NULL)
-		return (1);
+	philo = malloc_safe(sizeof(t_philo) * ft_atoi(av[1]));
+	forks = malloc_safe(sizeof(pthread_mutex_t)* ft_atoi(av[1]));
+	dead_mtx = malloc_safe(sizeof(pthread_mutex_t));
+	// if (philo == NULL || forks == NULL || dead_mtx == NULL)
+	// 	return (1);
 	data_init(philo, av);
 	lock_init(philo, forks, dead_mtx);
 	ft_create_thread(philo);

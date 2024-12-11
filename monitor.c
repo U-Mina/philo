@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 15:13:54 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/11 15:13:29 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/11 15:34:19 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,24 +25,24 @@
 // 	return (NULL);
 // }
 
-int ft_dead(t_philo *philo)
-{
-	if (philo->meal_nbr >= philo->min_meal)
-		return (1);
-	pthread_mutex_lock(philo->dead_mtx);
-	if (*philo->dead_flg)
-	{
-		pthread_mutex_unlock(philo->dead_mtx);
-		return (1);
-	}
-	pthread_mutex_unlock(philo->dead_mtx);
-	if (ft_gettime() - philo->last_meal_time >= philo->time_die)
-	{
-		ft_print_behav(philo, philo->phi_id, "died\n");
-		return (1); // or return 1 as dead
-	}
-	return (0);
-}
+// int ft_dead(t_philo *philo)
+// {
+// 	if (philo->meal_nbr >= philo->min_meal)
+// 		return (1);
+// 	pthread_mutex_lock(philo->dead_mtx);
+// 	if (*philo->dead_flg)
+// 	{
+// 		pthread_mutex_unlock(philo->dead_mtx);
+// 		return (1);
+// 	}
+// 	pthread_mutex_unlock(philo->dead_mtx);
+// 	if (ft_gettime() - philo->last_meal_time >= philo->time_die)
+// 	{
+// 		ft_print_behav(philo, philo->phi_id, "died\n");
+// 		return (1); // or return 1 as dead
+// 	}
+// 	return (0);
+// }
 
 // int ft_finish(t_philo *philo)
 // {
