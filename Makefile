@@ -3,11 +3,11 @@ CC = cc
 CFLAG = -Wall -Werror -Wextra -pthread
 
 SRCS =	behav.c creat_util.c init.c io_exit.c \
-		philo.c time.c 
+		philo.c time.c monitor.c 
 
 OBJS =	$(SRCS:.c=.o)
 
-SANITIZER = -fsanitize=thread
+#SANITIZER = -fsanitize=thread
 
 all: $(NAME)
 

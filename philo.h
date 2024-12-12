@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/29 14:09:45 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/12 21:51:14 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/12 22:18:04 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,8 @@
 # include <stdlib.h>
 # include <sys/time.h>
 # include <unistd.h>
+
+# define MAX_CASE 250
 
 /**
  * take: num of philo; time_to_die; time_to_eat; time_to_sleep;
@@ -98,7 +100,7 @@ void ft_clean(t_data *data, pthread_mutex_t *forks);
 
 //time
 size_t				ft_gettime(void);
-int				ft_usleep(t_philo *philo, size_t tm);
+int				ft_usleep(size_t tm);
 
 #endif
 // data int and main

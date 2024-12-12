@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 16:18:13 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/12 21:47:37 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/12 22:15:53 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,8 +27,6 @@ void ft_create_thread(t_data *data, pthread_mutex_t *forks)
 			ft_clean(data, forks);
 		i++;
 	}
-	// if (ft_dead(philo))
-	// 	return ;
 	i = 0;
 	if (pthread_join(monitor, NULL) != 0)
 		ft_clean(data, forks);
@@ -58,14 +56,14 @@ void *ft_thread_behav(void *val)
 	
 	philo = (t_philo *)val;
 	if (philo->phi_id % 2 == 0)
-		ft_usleep(philo, 1); //avoid race
+		ft_usleep(1); //avoid race
 	while (!ft_finish(philo))
 	{
 		ft_eat(philo);
 		ft_sleep(philo);
 		ft_think(philo);
 	}
-	return (NULL);
+	return (val);
 }
 
 // int ft_dead(t_philo *philo)

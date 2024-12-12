@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 16:11:23 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/12 21:54:27 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/12 22:23:28 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,32 +19,26 @@
 void ft_print_behav(int phi_id, char *s, t_philo *philo)
 {
 	pthread_mutex_lock(philo->print_mtx);
-	if (!ft_dead(philo))
+	if (!ft_finish(philo))
 	{
-		printf("%d, %s %zu\n", phi_id, s, (ft_gettime() - philo->start_time));
+		printf("%zu philosopher %d %s\n", (ft_gettime() - philo->start_time), phi_id, s);
 	}
 	pthread_mutex_unlock(philo->print_mtx);
-	//ft_dead(philo);
 }
 
 /**
  * output @pattern: [tm_us] [phi_id] [behaviour]
  */
-
 void	ft_eat(t_philo *philo)
 {
-	// if (ft_dead(philo))
-	// 	return ;
 	pthread_mutex_lock(philo->r_fork);
 	ft_print_behav(philo->phi_id, "takes a fork", philo);
 	if (philo->phi_id == 1)
 	{
-		ft_usleep(philo, philo->time_die);
+		ft_usleep(philo->time_die);
 		pthread_mutex_unlock(philo->r_fork);
 		return ;
 	}
-	// if (ft_dead(philo))
-	// 	return ;
 	pthread_mutex_lock(philo->l_fork);
 	ft_print_behav(philo->phi_id, "takes second fork", philo);
 	philo->eating = 1;
@@ -53,12 +47,8 @@ void	ft_eat(t_philo *philo)
 	philo->meal_nbr++;
 	philo->last_meal_time = ft_gettime();
 	pthread_mutex_unlock(philo->meal_mtx);
-	ft_usleep(philo, philo->time_eat);
+	ft_usleep(philo->time_eat);
 	philo->eating = 0;
-	// pthread_mutex_lock(philo->dead_mtx);
-	// pthread_mutex_unlock(philo->dead_mtx);
-	// if (ft_dead(philo))
-	// 	return ;
 	pthread_mutex_unlock(philo->l_fork);
 	pthread_mutex_unlock(philo->r_fork);
 }
@@ -68,7 +58,7 @@ void	ft_sleep(t_philo *philo)
 	// if (ft_dead(philo))
 	// 	return ;
 	ft_print_behav(philo->phi_id, "is sleeping", philo);
-	ft_usleep(philo, philo->time_sleep);
+	ft_usleep(philo->time_sleep);
 }
 
 void	ft_think(t_philo *philo)

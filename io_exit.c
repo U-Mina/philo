@@ -6,13 +6,11 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 15:16:59 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/11 15:24:26 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/12 21:50:56 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
-
-
 
 int	ft_atoi(char *s)
 {
@@ -43,22 +41,24 @@ void ft_error(char *s)
 	exit(EXIT_FAILURE);
 }
 
-void ft_clean(t_philo *philo, pthread_mutex_t *forks, pthread_mutex_t *dead_mtx)
+void ft_clean(t_data *data, pthread_mutex_t *forks)
 {
 	int i;
 
 	i = 0;
-	while (i < philo->phi_nbr)
+	pthread_mutex_destroy(&data->dead_mtx);
+	pthread_mutex_destroy(&data->print_mtx);
+	pthread_mutex_destroy(&data->meal_mtx);
+	while (i < data->philo->phi_nbr)
 	{
-		pthread_mutex_destroy(philo[i].l_fork);
-		pthread_mutex_destroy(philo[i].r_fork);
+		// pthread_mutex_destroy(philo[i].l_fork);
+		// pthread_mutex_destroy(philo[i].r_fork);
+		pthread_mutex_destroy(&forks[i]);
 		i++;
-		// pthread_mutex_destroy(&forks[i]);
 	}
-	pthread_mutex_destroy(philo->dead_mtx);
-	pthread_mutex_destroy(forks);
-	free(philo->dead_flg);
-	free(forks);
-	free(dead_mtx); // or add another var: dead
-	free(philo);
+	// pthread_mutex_destroy(forks);
+	// free(philo->dead_flg);
+	// free(forks);
+	// free(dead_mtx); // or add another var: dead
+	// free(philo);
 }
