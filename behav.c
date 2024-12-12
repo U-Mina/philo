@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 16:11:23 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/12 20:07:15 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/12 21:54:27 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,17 +16,15 @@
  * @c changed the loc of unlock
  */
 
-void ft_print_behav(char *s, t_philo *philo, int flag)
+void ft_print_behav(int phi_id, char *s, t_philo *philo)
 {
-	pthread_mutex_lock(philo->dead_mtx);
-	if (!*philo->dead)
+	pthread_mutex_lock(philo->print_mtx);
+	if (!ft_dead(philo))
 	{
-		printf("%zu %d %s\n", (ft_gettime() - philo->start_time), philo->phi_id, s);
-		if (flag == 1)
-			*philo->dead = 1;	
+		printf("%d, %s %zu\n", phi_id, s, (ft_gettime() - philo->start_time));
 	}
-	pthread_mutex_unlock(philo->dead_mtx);
-	ft_dead(philo);
+	pthread_mutex_unlock(philo->print_mtx);
+	//ft_dead(philo);
 }
 
 /**
@@ -35,47 +33,48 @@ void ft_print_behav(char *s, t_philo *philo, int flag)
 
 void	ft_eat(t_philo *philo)
 {
-	if (ft_dead(philo))
-		return ;
+	// if (ft_dead(philo))
+	// 	return ;
 	pthread_mutex_lock(philo->r_fork);
-	ft_print_behav("takes a fork", philo, 0);
-	if (philo->phi_nbr == 1)
+	ft_print_behav(philo->phi_id, "takes a fork", philo);
+	if (philo->phi_id == 1)
 	{
 		ft_usleep(philo, philo->time_die);
 		pthread_mutex_unlock(philo->r_fork);
 		return ;
 	}
-	pthread_mutex_lock(philo->l_fork);
 	// if (ft_dead(philo))
 	// 	return ;
-	ft_print_behav("takes second fork", philo, 0);
+	pthread_mutex_lock(philo->l_fork);
+	ft_print_behav(philo->phi_id, "takes second fork", philo);
 	philo->eating = 1;
-	ft_print_behav("is eating", philo,0);
+	ft_print_behav(philo->phi_id, "is eating", philo);
 	pthread_mutex_lock(philo->meal_mtx);
-	philo->last_meal_time = ft_gettime();
 	philo->meal_nbr++;
+	philo->last_meal_time = ft_gettime();
 	pthread_mutex_unlock(philo->meal_mtx);
 	ft_usleep(philo, philo->time_eat);
 	philo->eating = 0;
 	// pthread_mutex_lock(philo->dead_mtx);
 	// pthread_mutex_unlock(philo->dead_mtx);
-	pthread_mutex_unlock(philo->l_fork);
-	pthread_mutex_unlock(philo->r_fork);
 	// if (ft_dead(philo))
 	// 	return ;
+	pthread_mutex_unlock(philo->l_fork);
+	pthread_mutex_unlock(philo->r_fork);
 }
 
 void	ft_sleep(t_philo *philo)
 {
-	if (ft_dead(philo))
-		return ;
-	ft_print_behav("is sleeping", philo, 0);
+	// if (ft_dead(philo))
+	// 	return ;
+	ft_print_behav(philo->phi_id, "is sleeping", philo);
 	ft_usleep(philo, philo->time_sleep);
 }
 
 void	ft_think(t_philo *philo)
 {	
-	if (ft_dead(philo))
-		return ;
-	ft_print_behav("is thinking", philo, 0);
+	// if (ft_dead(philo))
+	// 	return ;
+	// ft_usleep(philo, 5);
+	ft_print_behav(philo->phi_id, "is thinking", philo);
 }

@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 16:18:13 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/12 19:59:10 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/12 21:47:37 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,15 +20,19 @@ void ft_create_thread(t_data *data, pthread_mutex_t *forks)
 	if (pthread_create(&monitor, NULL, &ft_monitor, data->philo) != 0)
 		ft_clean(data, forks);
 	i = 0;
-	while (i < data->philo->phi_nbr)
+	while (i < data->philo[0].phi_nbr)
 	{
 		if (pthread_create(&data->philo[i].thread, NULL, &ft_thread_behav,
 				&data->philo[i]) != 0)
 			ft_clean(data, forks);
 		i++;
 	}
+	// if (ft_dead(philo))
+	// 	return ;
 	i = 0;
-	while (i < data->philo->phi_nbr)
+	if (pthread_join(monitor, NULL) != 0)
+		ft_clean(data, forks);
+	while (i < data->philo[0].phi_nbr)
 	{
 		if (pthread_join(data->philo[i].thread, NULL) != 0)
 			ft_clean(data, forks);
@@ -36,6 +40,8 @@ void ft_create_thread(t_data *data, pthread_mutex_t *forks)
 	}
 }
 
+		// while (ft_dead(philo) != 1)
+		// 	;
 	// if (philo->phi_nbr == 1 && ft_dead(philo) != 1)
 	// {
 	// 	pthread_mutex_lock(philo->l_fork);
@@ -46,8 +52,6 @@ void ft_create_thread(t_data *data, pthread_mutex_t *forks)
 	// 	ft_usleep(philo, philo->time_die);
 	// 	pthread_mutex_unlock(philo->l_fork);
 	// }
-	// else
-	// {
 void *ft_thread_behav(void *val)
 {
 	t_philo *philo;
@@ -55,7 +59,7 @@ void *ft_thread_behav(void *val)
 	philo = (t_philo *)val;
 	if (philo->phi_id % 2 == 0)
 		ft_usleep(philo, 1); //avoid race
-	while (!ft_dead(philo))
+	while (!ft_finish(philo))
 	{
 		ft_eat(philo);
 		ft_sleep(philo);
@@ -69,7 +73,7 @@ void *ft_thread_behav(void *val)
 // 	if (philo->meal_nbr == philo->min_meal)
 // 		return (1);
 // 	pthread_mutex_lock(philo->dead_mtx);
-// 	if (*philo->dead)
+// 	if (*philo->dead_flg == 1)
 // 	{
 // 		pthread_mutex_unlock(philo->dead_mtx);
 // 		return (1);
@@ -81,7 +85,7 @@ void *ft_thread_behav(void *val)
 // 		return (1); // or return 1 as dead
 // 	}
 // 	return (0);
-// }
+// // }
 // void *malloc_safe(size_t size)
 // {
 // 	void *res;
