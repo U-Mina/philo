@@ -3,7 +3,7 @@ CC = cc
 CFLAG = -Wall -Werror -Wextra -pthread
 
 SRCS =	behav.c creat_util.c init.c io_exit.c \
-		monitor.c philo.c time.c 
+		philo.c time.c 
 
 OBJS =	$(SRCS:.c=.o)
 
