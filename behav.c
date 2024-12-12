@@ -6,22 +6,23 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 16:11:23 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/11 16:07:52 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/12 11:34:32 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
 
-void ft_print_behav(t_philo *philo, int id, char *s)
+void ft_print_behav(char *s, t_philo *philo, int flag)
 {
-	size_t tm;
-	
 	pthread_mutex_lock(philo->dead_mtx);
-	tm = ft_gettime() - philo->start_time;
 	if (!*philo->dead_flg)
-		printf("%zu %d %s", tm, id, s);
+	{
+		printf("%zu %d %s\n", (ft_gettime() - philo->start_time), philo->phi_id, s);
+		if (flag == 1)
+			*philo->dead_flg = 1;	
+	}
 	pthread_mutex_unlock(philo->dead_mtx);
-	// ft_dead(philo);
+	ft_dead(philo);
 }
 
 /**
@@ -33,15 +34,15 @@ void	ft_eat(t_philo *philo)
 	if (ft_dead(philo))
 		return ;
 	pthread_mutex_lock(philo->l_fork);
-	ft_print_behav(philo, philo->phi_id, "takes a fork");
+	ft_print_behav("takes a fork", philo, 0);
 	pthread_mutex_lock(philo->r_fork);
 	if (ft_dead(philo))
 		return ;
-	ft_print_behav(philo, philo->phi_id, "takes second fork");
+	ft_print_behav("takes second fork", philo, 0);
 	pthread_mutex_lock(philo->dead_mtx);
 	philo->meal_nbr++;
 	pthread_mutex_unlock(philo->dead_mtx);
-	ft_print_behav(philo, philo->phi_id, "is eating");
+	ft_print_behav("is eating", philo,0);
 	ft_usleep(philo, philo->time_eat);
 	pthread_mutex_lock(philo->dead_mtx);
 	philo->last_meal_time = ft_gettime();
@@ -56,7 +57,7 @@ void	ft_sleep(t_philo *philo)
 	pthread_mutex_unlock(philo->r_fork);
 	if (ft_dead(philo))
 		return ;
-	ft_print_behav(philo, philo->phi_id, "is sleeping");
+	ft_print_behav("is sleeping", philo, 0);
 	ft_usleep(philo, philo->time_sleep);
 }
 
@@ -64,5 +65,5 @@ void	ft_think(t_philo *philo)
 {	
 	if (ft_dead(philo))
 		return ;
-	ft_print_behav(philo, philo->phi_id, "is thinking");
+	ft_print_behav("is thinking", philo, 0);
 }

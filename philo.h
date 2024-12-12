@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/29 14:09:45 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/11 16:32:41 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/12 11:21:04 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,7 +81,7 @@ void	lock_init(t_philo *philo, pthread_mutex_t *forks,
 //io and exit
 int					ft_atoi(char *s);
 //int					ft_finish(t_philo *philo);
-void				ft_print_behav(t_philo *philo, int id, char *s);
+void				ft_print_behav(char *s, t_philo *philo, int flag);
 void				ft_error(char *s);
 void				ft_clean(t_philo *philo, pthread_mutex_t *forks, pthread_mutex_t *dead_mtx);
 
