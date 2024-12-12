@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/29 14:09:45 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/12 22:18:04 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/12 23:21:23 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,10 +61,10 @@ typedef struct s_data
 
 //int
 int	ft_check_input(char **av);
-void para_init(t_philo *philo, char **av);
+void para_init(pthread_mutex_t *forks, int phi_nbr);
 void	data_init(t_philo *philo, t_data *data,	pthread_mutex_t *forks, char **av);
-void	lock_init(t_philo *philo, t_data *data, pthread_mutex_t *forks);
-// void				parsing(t_philo *philo, char **av);
+void	lock_init(t_philo *philo, t_data *data);
+void				parsing(t_philo *philo, char **av);
 // void				philo_init(t_philo *philo, t_data *data,
 // 						pthread_mutex_t *forks, char **av);
 // void				data_init(t_data *data, t_philo *philo);
@@ -85,7 +85,7 @@ void				ft_sleep(t_philo *philo);
 
 //create utils
 void *ft_thread_behav(void *val);
-void ft_create_thread(t_data *data, pthread_mutex_t *forks);
+int ft_create_thread(t_data *data, pthread_mutex_t *forks);
 //oid *malloc_safe(size_t size);
 
 

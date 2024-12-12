@@ -6,13 +6,13 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 16:18:13 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/12 22:15:53 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/12 23:10:37 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
 
-void ft_create_thread(t_data *data, pthread_mutex_t *forks)
+int ft_create_thread(t_data *data, pthread_mutex_t *forks)
 {
 	int i;
 	pthread_t monitor;
@@ -36,20 +36,9 @@ void ft_create_thread(t_data *data, pthread_mutex_t *forks)
 			ft_clean(data, forks);
 		i++;
 	}
+	return (0);
 }
 
-		// while (ft_dead(philo) != 1)
-		// 	;
-	// if (philo->phi_nbr == 1 && ft_dead(philo) != 1)
-	// {
-	// 	pthread_mutex_lock(philo->l_fork);
-	// 	ft_print_behav("takes a fork", philo, 0);
-	// 	// while (ft_dead(philo) != 1)
-	// 	// {
-	// 	// }
-	// 	ft_usleep(philo, philo->time_die);
-	// 	pthread_mutex_unlock(philo->l_fork);
-	// }
 void *ft_thread_behav(void *val)
 {
 	t_philo *philo;
@@ -64,6 +53,18 @@ void *ft_thread_behav(void *val)
 		ft_think(philo);
 	}
 	return (val);
+		// while (ft_dead(philo) != 1)
+		// 	;
+	// if (philo->phi_nbr == 1 && ft_dead(philo) != 1)
+	// {
+	// 	pthread_mutex_lock(philo->l_fork);
+	// 	ft_print_behav("takes a fork", philo, 0);
+	// 	// while (ft_dead(philo) != 1)
+	// 	// {
+	// 	// }
+	// 	ft_usleep(philo, philo->time_die);
+	// 	pthread_mutex_unlock(philo->l_fork);
+	// }
 }
 
 // int ft_dead(t_philo *philo)
