@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 16:18:13 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/12 12:18:57 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/12 18:12:16 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,16 +56,16 @@ void *ft_thread_behav(void *val)
 	{
 		pthread_mutex_lock(philo->l_fork);
 		ft_print_behav("takes a fork", philo, 0);
-		while (ft_dead(philo) != 1)
-		{
-		}
-		// ft_usleep(philo, philo->time_die);
+		// while (ft_dead(philo) != 1)
+		// {
+		// }
+		ft_usleep(philo, philo->time_die);
 		pthread_mutex_unlock(philo->l_fork);
 	}
 	else
 	{
-		// if (philo->phi_id % 2 == 0)
-		// 	ft_usleep(philo, 1); avoid race
+		if (philo->phi_id % 2 == 0)
+			ft_usleep(philo, 1); //avoid race
 		while (1)
 		{
 			if (ft_dead(philo))

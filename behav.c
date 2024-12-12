@@ -6,11 +6,15 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 16:11:23 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/12 11:34:32 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/12 18:08:43 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
+
+/**
+ * @c changed the loc of unlock
+ */
 
 void ft_print_behav(char *s, t_philo *philo, int flag)
 {
@@ -39,22 +43,22 @@ void	ft_eat(t_philo *philo)
 	if (ft_dead(philo))
 		return ;
 	ft_print_behav("takes second fork", philo, 0);
+	ft_print_behav("is eating", philo,0);
 	pthread_mutex_lock(philo->dead_mtx);
 	philo->meal_nbr++;
-	pthread_mutex_unlock(philo->dead_mtx);
-	ft_print_behav("is eating", philo,0);
-	ft_usleep(philo, philo->time_eat);
-	pthread_mutex_lock(philo->dead_mtx);
 	philo->last_meal_time = ft_gettime();
 	pthread_mutex_unlock(philo->dead_mtx);
-	if (ft_dead(philo))
-		return ;
+	ft_usleep(philo, philo->time_eat);
+	// pthread_mutex_lock(philo->dead_mtx);
+	// pthread_mutex_unlock(philo->dead_mtx);
+	// if (ft_dead(philo))
+	// 	return ;
+	pthread_mutex_unlock(philo->l_fork);
+	pthread_mutex_unlock(philo->r_fork);
 }
 
 void	ft_sleep(t_philo *philo)
 {
-	pthread_mutex_unlock(philo->l_fork);
-	pthread_mutex_unlock(philo->r_fork);
 	if (ft_dead(philo))
 		return ;
 	ft_print_behav("is sleeping", philo, 0);
