@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/29 14:09:45 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/13 15:53:06 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/13 16:15:07 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,6 +79,7 @@ int					ft_finish(t_philo *philo);
 
 // behaviour
 void				ft_print_behav(int phi_id, char *s, t_philo *philo);
+void				ft_one_eat(t_philo *philo);
 void				ft_eat(t_philo *philo);
 void				ft_think(t_philo *philo);
 void				ft_sleep(t_philo *philo);

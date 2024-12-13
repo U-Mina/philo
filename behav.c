@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 16:11:23 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/13 15:50:33 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/13 16:15:33 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,18 +31,22 @@ void	ft_print_behav(int phi_id, char *s, t_philo *philo)
 /**
  * output @pattern: [tm_us] [phi_id] [behaviour]
  */
+void	ft_one_eat(t_philo *philo)
+{
+	pthread_mutex_lock(philo->r_fork);
+	ft_print_behav(philo->phi_id, "has taken a fork", philo);
+	ft_usleep(philo->time_die);
+	pthread_mutex_unlock(philo->r_fork);
+}
+
+// if (philo->phi_nbr == 1)
+// 	ft_one_eat(philo);
 void	ft_eat(t_philo *philo)
 {
 	pthread_mutex_lock(philo->r_fork);
-	ft_print_behav(philo->phi_id, "takes a fork", philo);
-	if (philo->phi_nbr == 1)
-	{
-		ft_usleep(philo->time_die);
-		pthread_mutex_unlock(philo->r_fork);
-		return ;
-	}
+	ft_print_behav(philo->phi_id, "has taken a fork", philo);
 	pthread_mutex_lock(philo->l_fork);
-	ft_print_behav(philo->phi_id, "takes a fork", philo);
+	ft_print_behav(philo->phi_id, "has taken a fork", philo);
 	philo->eating = 1;
 	ft_print_behav(philo->phi_id, "is eating", philo);
 	pthread_mutex_lock(philo->meal_mtx);
