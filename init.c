@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 14:45:37 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/12 23:55:14 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/13 14:03:15 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,8 +75,11 @@ void para_init(pthread_mutex_t *forks, int phi_nbr)
 	int i;
 	
 	i = 0;
-	while (i++ < phi_nbr)
+	while (i < phi_nbr)
+	{
 		pthread_mutex_init(&forks[i], NULL);
+		i++;	
+	}
 }
 
 void	lock_init(t_philo *philo, t_data *data)

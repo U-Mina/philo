@@ -7,7 +7,7 @@ SRCS =	behav.c creat_util.c init.c io_exit.c \
 
 OBJS =	$(SRCS:.c=.o)
 
-#SANITIZER = -fsanitize=thread
+SANITIZER = -fsanitize=thread
 
 all: $(NAME)
 

@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 15:13:54 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/12 22:45:22 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/13 14:26:33 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ void *ft_monitor(void *val)
 	philo = (t_philo *)val;
 	while (1)
 	{
-		if (check_all_died(philo) || reach_min_meal(philo))
+		if (check_all_died(philo) == 1 || reach_min_meal(philo) == 1)
 			break ;
 	}
 	return (val);
@@ -28,7 +28,7 @@ void *ft_monitor(void *val)
 int ft_dead(t_philo *philo)
 {
 	pthread_mutex_lock(philo->meal_mtx);
-	if (ft_gettime() - philo->last_meal_time >= philo->time_die && philo->eating == 0)
+	if ((ft_gettime() - philo->last_meal_time >= philo->time_die) && philo->eating == 0)
 	{
 		pthread_mutex_unlock(philo->meal_mtx);
 		return (1); // or return 1 as dead
