@@ -6,50 +6,13 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 14:45:37 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/13 15:38:19 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/13 15:49:52 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
 
-int	ft_check_digit(char **av)
-{
-	int	i;
-	int	j;
-
-	i = 1;
-	while (av[i])
-	{
-		j = 0;
-		while (av[i][j])
-		{
-			if (av[i][j] < '0' || av[i][j] > '9')
-				return (1);
-			j++;
-		}
-		i++;
-	}
-	return (0);
-}
-
-void check_valid(char **av)
-{
-	if (ft_atoi(av[1]) <= 0 || ft_atoi(av[1]) >= MAX_CASE)
-		ft_error("Number of philo is invalid.\n");
-	if (ft_atoi(av[2]) <= 0)
-		ft_error("Time to die is invalid.\n");
-	if (ft_atoi(av[3]) <= 0)
-		ft_error("Time to eat is invalid.\n");
-	if (ft_atoi(av[4]) <= 0)
-		ft_error("Time to sleep is invalid.\n");
-	if (av[5])
-	{
-		if (ft_atoi(av[5]) <= 0)
-			ft_error("Number of meals is invalid.\n");
-	}
-}
-
-void parsing(t_philo *philo, char **av)
+void	parsing(t_philo *philo, char **av)
 {
 	philo->phi_nbr = ft_atoi(av[1]);
 	philo->time_die = ft_atoi(av[2]);
@@ -61,7 +24,8 @@ void parsing(t_philo *philo, char **av)
 		philo->min_meal = -1;
 }
 
-void	data_init(t_philo *philo, t_data *data, pthread_mutex_t *forks, char **av)
+void	data_init(t_philo *philo, t_data *data, pthread_mutex_t *forks,
+		char **av)
 {
 	int	i;
 
@@ -87,15 +51,15 @@ void	data_init(t_philo *philo, t_data *data, pthread_mutex_t *forks, char **av)
 	}
 }
 
-void para_init(pthread_mutex_t *forks, int phi_nbr)
+void	para_init(pthread_mutex_t *forks, int phi_nbr)
 {
-	int i;
-	
+	int	i;
+
 	i = 0;
 	while (i < phi_nbr)
 	{
 		pthread_mutex_init(&forks[i], NULL);
-		i++;	
+		i++;
 	}
 }
 

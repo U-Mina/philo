@@ -6,17 +6,17 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 14:46:08 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/13 15:40:10 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/13 15:52:12 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
 
-int main(int ac, char **av)
+int	main(int ac, char **av)
 {
-	t_philo philo[MAX_CASE];
-	t_data	data;
-	pthread_mutex_t forks[MAX_CASE];
+	t_philo			philo[MAX_CASE];
+	t_data			data;
+	pthread_mutex_t	forks[MAX_CASE];
 
 	if (ac != 5 && ac != 6)
 		ft_error("Invalid number of parameter.\n");

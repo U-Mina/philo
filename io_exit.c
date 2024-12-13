@@ -6,18 +6,55 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 15:16:59 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/12 21:50:56 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/13 15:51:39 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
 
+int	ft_check_digit(char **av)
+{
+	int	i;
+	int	j;
+
+	i = 1;
+	while (av[i])
+	{
+		j = 0;
+		while (av[i][j])
+		{
+			if (av[i][j] < '0' || av[i][j] > '9')
+				return (1);
+			j++;
+		}
+		i++;
+	}
+	return (0);
+}
+
+void	check_valid(char **av)
+{
+	if (ft_atoi(av[1]) <= 0 || ft_atoi(av[1]) >= MAX_CASE)
+		ft_error("Number of philo is invalid.\n");
+	if (ft_atoi(av[2]) <= 0)
+		ft_error("Time to die is invalid.\n");
+	if (ft_atoi(av[3]) <= 0)
+		ft_error("Time to eat is invalid.\n");
+	if (ft_atoi(av[4]) <= 0)
+		ft_error("Time to sleep is invalid.\n");
+	if (av[5])
+	{
+		if (ft_atoi(av[5]) <= 0)
+			ft_error("Number of meals is invalid.\n");
+	}
+}
+
 int	ft_atoi(char *s)
 {
-	unsigned long res;
-	int sign;
-	int i;
-	
+	unsigned long	res;
+	int				sign;
+	int				i;
+
 	res = 0;
 	i = 0;
 	sign = 1;
@@ -35,15 +72,15 @@ int	ft_atoi(char *s)
 	return (sign * res);
 }
 
-void ft_error(char *s)
+void	ft_error(char *s)
 {
 	printf("%s", s);
 	exit(EXIT_FAILURE);
 }
 
-void ft_clean(t_data *data, pthread_mutex_t *forks)
+void	ft_clean(t_data *data, pthread_mutex_t *forks)
 {
-	int i;
+	int	i;
 
 	i = 0;
 	pthread_mutex_destroy(&data->dead_mtx);
@@ -51,14 +88,15 @@ void ft_clean(t_data *data, pthread_mutex_t *forks)
 	pthread_mutex_destroy(&data->meal_mtx);
 	while (i < data->philo->phi_nbr)
 	{
-		// pthread_mutex_destroy(philo[i].l_fork);
-		// pthread_mutex_destroy(philo[i].r_fork);
 		pthread_mutex_destroy(&forks[i]);
 		i++;
 	}
-	// pthread_mutex_destroy(forks);
-	// free(philo->dead_flg);
-	// free(forks);
-	// free(dead_mtx); // or add another var: dead
-	// free(philo);
 }
+
+// pthread_mutex_destroy(philo[i].l_fork);
+// pthread_mutex_destroy(philo[i].r_fork);
+// pthread_mutex_destroy(forks);
+// free(philo->dead_flg);
+// free(forks);
+// free(dead_mtx); // or add another var: dead
+// free(philo);

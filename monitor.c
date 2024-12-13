@@ -6,15 +6,15 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 15:13:54 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/13 14:44:38 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/13 15:52:05 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
 
-void *ft_monitor(void *val)
+void	*ft_monitor(void *val)
 {
-	t_philo *philo;
+	t_philo	*philo;
 
 	philo = (t_philo *)val;
 	while (1)
@@ -25,19 +25,20 @@ void *ft_monitor(void *val)
 	return (val);
 }
 
-int ft_dead(t_philo *philo)
+int	ft_dead(t_philo *philo)
 {
 	pthread_mutex_lock(philo->meal_mtx);
-	if ((ft_gettime() - philo->last_meal_time >= philo->time_die) && philo->eating == 0)
+	if ((ft_gettime() - philo->last_meal_time >= philo->time_die)
+		&& philo->eating == 0)
 	{
 		pthread_mutex_unlock(philo->meal_mtx);
-		return (1); // or return 1 as dead
-	} 
+		return (1);
+	}
 	pthread_mutex_unlock(philo->meal_mtx);
 	return (0);
 }
 
-int ft_finish(t_philo *philo)
+int	ft_finish(t_philo *philo)
 {
 	pthread_mutex_lock(philo->dead_mtx);
 	if (*philo->dead_flg == 1)
@@ -49,9 +50,9 @@ int ft_finish(t_philo *philo)
 	return (0);
 }
 
-int check_all_died(t_philo *philo)
+int	check_all_died(t_philo *philo)
 {
-	int i;
+	int	i;
 
 	i = 0;
 	while (i < philo[0].phi_nbr)
@@ -69,10 +70,10 @@ int check_all_died(t_philo *philo)
 	return (0);
 }
 
-int reach_min_meal(t_philo *philo)
+int	reach_min_meal(t_philo *philo)
 {
-	int i;
-	int finsh_nbr;
+	int	i;
+	int	finsh_nbr;
 
 	i = 0;
 	finsh_nbr = 0;

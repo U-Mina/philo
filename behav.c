@@ -6,19 +6,19 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 16:11:23 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/13 14:38:07 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/13 15:50:33 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
 
 /**
- * @c changed the loc of unlock
+  @c changed the loc of unlock
  */
-void ft_print_behav(int phi_id, char *s, t_philo *philo)
+void	ft_print_behav(int phi_id, char *s, t_philo *philo)
 {
-	size_t tm;
-	
+	size_t	tm;
+
 	pthread_mutex_lock(philo->print_mtx);
 	tm = ft_gettime() - philo->start_time;
 	if (!ft_finish(philo))
@@ -37,8 +37,6 @@ void	ft_eat(t_philo *philo)
 	ft_print_behav(philo->phi_id, "takes a fork", philo);
 	if (philo->phi_nbr == 1)
 	{
-		// pthread_mutex_lock(philo->r_fork);
-		// ft_print_behav(philo->phi_id, "takes a fork", philo);
 		ft_usleep(philo->time_die);
 		pthread_mutex_unlock(philo->r_fork);
 		return ;
@@ -64,6 +62,6 @@ void	ft_sleep(t_philo *philo)
 }
 
 void	ft_think(t_philo *philo)
-{	
+{
 	ft_print_behav(philo->phi_id, "is thinking", philo);
 }

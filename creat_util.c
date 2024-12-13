@@ -6,16 +6,16 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 16:18:13 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/13 14:45:05 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/13 15:50:47 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
 
-int ft_create_thread(t_data *data, pthread_mutex_t *forks)
+int	ft_create_thread(t_data *data, pthread_mutex_t *forks)
 {
-	int i;
-	pthread_t monitor;
+	int			i;
+	pthread_t	monitor;
 
 	if (pthread_create(&monitor, NULL, &ft_monitor, data->philo) != 0)
 		ft_clean(data, forks);
@@ -39,13 +39,13 @@ int ft_create_thread(t_data *data, pthread_mutex_t *forks)
 	return (0);
 }
 
-void *ft_thread_behav(void *val)
+void	*ft_thread_behav(void *val)
 {
-	t_philo *philo;
-	
+	t_philo	*philo;
+
 	philo = (t_philo *)val;
-	// if (philo->phi_id % 2 == 0)
-	// 	ft_usleep(1);
+	if (philo->phi_id % 2 == 0)
+		ft_usleep(1);
 	while (!ft_finish(philo))
 	{
 		ft_eat(philo);
@@ -54,18 +54,18 @@ void *ft_thread_behav(void *val)
 	}
 	return (val);
 }
-		// while (ft_dead(philo) != 1)
-		// 	;
-	// if (philo->phi_nbr == 1 && ft_dead(philo) != 1)
-	// {
-	// 	pthread_mutex_lock(philo->l_fork);
-	// 	ft_print_behav("takes a fork", philo, 0);
-	// 	// while (ft_dead(philo) != 1)
-	// 	// {
-	// 	// }
-	// 	ft_usleep(philo, philo->time_die);
-	// 	pthread_mutex_unlock(philo->l_fork);
-	// }
+// while (ft_dead(philo) != 1)
+// 	;
+// if (philo->phi_nbr == 1 && ft_dead(philo) != 1)
+// {
+// 	pthread_mutex_lock(philo->l_fork);
+// 	ft_print_behav("takes a fork", philo, 0);
+// 	// while (ft_dead(philo) != 1)
+// 	// {
+// 	// }
+// 	ft_usleep(philo, philo->time_die);
+// 	pthread_mutex_unlock(philo->l_fork);
+// }
 
 // int ft_dead(t_philo *philo)
 // {
