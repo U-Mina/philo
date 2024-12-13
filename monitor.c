@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 15:13:54 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/13 14:26:33 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/13 14:44:38 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ void *ft_monitor(void *val)
 	philo = (t_philo *)val;
 	while (1)
 	{
-		if (check_all_died(philo) == 1 || reach_min_meal(philo) == 1)
+		if (check_all_died(philo) || reach_min_meal(philo))
 			break ;
 	}
 	return (val);

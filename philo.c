@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 14:46:08 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/12 23:23:04 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/13 15:23:24 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ int main(int ac, char **av)
 
 	if (ac != 5 && ac != 6)
 		ft_error("Invalid number of parameter.\n");
-	if (!ft_check_input(av))
+	if (ft_check_input(av))
 		ft_error("Invalid parameter input.\n");
 	lock_init(philo, &data);
 	para_init(forks, ft_atoi(av[1]));

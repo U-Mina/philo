@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 16:18:13 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/13 14:13:14 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/13 14:45:05 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,8 +44,8 @@ void *ft_thread_behav(void *val)
 	t_philo *philo;
 	
 	philo = (t_philo *)val;
-	if (philo->phi_id % 2 == 0)
-		ft_usleep(1); //avoid race
+	// if (philo->phi_id % 2 == 0)
+	// 	ft_usleep(1);
 	while (!ft_finish(philo))
 	{
 		ft_eat(philo);

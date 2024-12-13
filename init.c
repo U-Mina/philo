@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 14:45:37 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/13 14:03:15 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/13 15:23:15 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,19 +18,35 @@ int	ft_check_input(char **av)
 	int	j;
 
 	i = 1;
+	if (ft_atoi(av[1]) >= MAX_CASE)
+		return (1);
 	while (av[i])
 	{
 		j = 0;
 		while (av[i][j])
 		{
 			if (av[i][j] < '0' || av[i][j] > '9')
-				return (0);
+				return (1);
 			j++;
 		}
 		i++;
 	}
-	return (1);
+	return (0);
 }
+
+// int check_nbr(char **av)
+// {
+// 	int i;
+
+// 	i = 1;
+// 	while (av[i])
+// 	{
+// 		if (ft_atoi(av[i]) >= MAX_CASE)
+// 			return (1);
+// 		i++;
+// 	}
+// 	return (0);
+// }
 
 void parsing(t_philo *philo, char **av)
 {

@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/29 14:09:45 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/13 14:15:08 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/13 15:23:30 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,11 +61,16 @@ typedef struct s_data
 
 // int
 int					ft_check_input(char **av);
+// int check_nbr(char **av);
 void				para_init(pthread_mutex_t *forks, int phi_nbr);
 void				data_init(t_philo *philo, t_data *data,
 						pthread_mutex_t *forks, char **av);
 void				lock_init(t_philo *philo, t_data *data);
 void				parsing(t_philo *philo, char **av);
+
+// create utils
+void				*ft_thread_behav(void *val);
+int					ft_create_thread(t_data *data, pthread_mutex_t *forks);
 
 // monitor
 void				*ft_monitor(void *val);
@@ -79,10 +84,6 @@ void				ft_print_behav(int phi_id, char *s, t_philo *philo);
 void				ft_eat(t_philo *philo);
 void				ft_think(t_philo *philo);
 void				ft_sleep(t_philo *philo);
-
-// create utils
-void				*ft_thread_behav(void *val);
-int					ft_create_thread(t_data *data, pthread_mutex_t *forks);
 
 // io and exit
 int					ft_atoi(char *s);
