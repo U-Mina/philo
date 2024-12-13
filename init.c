@@ -6,20 +6,18 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/10 14:45:37 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/13 15:23:15 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/13 15:38:19 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
 
-int	ft_check_input(char **av)
+int	ft_check_digit(char **av)
 {
 	int	i;
 	int	j;
 
 	i = 1;
-	if (ft_atoi(av[1]) >= MAX_CASE)
-		return (1);
 	while (av[i])
 	{
 		j = 0;
@@ -34,19 +32,22 @@ int	ft_check_input(char **av)
 	return (0);
 }
 
-// int check_nbr(char **av)
-// {
-// 	int i;
-
-// 	i = 1;
-// 	while (av[i])
-// 	{
-// 		if (ft_atoi(av[i]) >= MAX_CASE)
-// 			return (1);
-// 		i++;
-// 	}
-// 	return (0);
-// }
+void check_valid(char **av)
+{
+	if (ft_atoi(av[1]) <= 0 || ft_atoi(av[1]) >= MAX_CASE)
+		ft_error("Number of philo is invalid.\n");
+	if (ft_atoi(av[2]) <= 0)
+		ft_error("Time to die is invalid.\n");
+	if (ft_atoi(av[3]) <= 0)
+		ft_error("Time to eat is invalid.\n");
+	if (ft_atoi(av[4]) <= 0)
+		ft_error("Time to sleep is invalid.\n");
+	if (av[5])
+	{
+		if (ft_atoi(av[5]) <= 0)
+			ft_error("Number of meals is invalid.\n");
+	}
+}
 
 void parsing(t_philo *philo, char **av)
 {

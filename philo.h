@@ -6,7 +6,7 @@
 /*   By: ewu <ewu@student.42heilbronn.de>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/29 14:09:45 by ewu               #+#    #+#             */
-/*   Updated: 2024/12/13 15:23:30 by ewu              ###   ########.fr       */
+/*   Updated: 2024/12/13 15:32:22 by ewu              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,8 +60,8 @@ typedef struct s_data
 }					t_data;
 
 // int
-int					ft_check_input(char **av);
-// int check_nbr(char **av);
+int					ft_check_digit(char **av);
+void check_valid(char **av);
 void				para_init(pthread_mutex_t *forks, int phi_nbr);
 void				data_init(t_philo *philo, t_data *data,
 						pthread_mutex_t *forks, char **av);
